@@ -86,6 +86,71 @@
   }
 }
 
+/* Other Offerings 2:43376 (Sprint 1 Tablet) — 32/40 padding, the tabs 20
+   either side, and the cards as a row of 297-wide tiles 16 apart that runs
+   off the right edge and scrolls sideways. Each tile is a 167-tall art box,
+   a 16/24 title, 12/16 body and a 36-tall button, 12 apart. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding: 32px var(--sb-gutter);
+  }
+
+  .tabs {
+    margin: 20px 0;
+  }
+
+  /* Segmented Tabs 2:43378 — a 295 track here, not the 370 elsewhere. */
+  .tabs > div {
+    width: 295px;
+  }
+
+  .grid {
+    display: flex;
+    gap: 16px;
+    margin-right: calc(-1 * var(--sb-gutter));
+    padding-right: var(--sb-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 297px;
+    scroll-snap-align: start;
+  }
+
+  .art {
+    height: 167px;
+    max-height: 167px;
+    border-radius: 8.836px;
+  }
+
+  .cardTitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .cardBody {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .card :global(a),
+  .card button {
+    min-height: 36px;
+    max-height: 36px;
+    padding: 10px;
+    font-family: var(--sb-font-data);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
 @media (max-width: 767px) {
   /* Other offering 0:58386 — 56 of head room on mobile, not 24. */
   .inner {

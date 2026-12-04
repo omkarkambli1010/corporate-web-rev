@@ -391,6 +391,150 @@ $muted: #ccd9e8;
   }
 }
 
+/* --- tablet 768–1023 (Footer 2:44879, Sprint 1 Tablet) --------------------- */
+
+/* The 768 frame keeps the contact block (296) beside the two primary groups
+   (157 each, 20 apart) on 64/40 of padding, then runs the five secondary
+   columns across the 688 on a 12 gutter. Everything sets in Inter 12/16:
+   group titles Medium on white, links Regular on #ccd9e8, 4 above and below
+   each. No dividers are drawn between the bands. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .siteFooter {
+    padding: 64px 40px 80px;
+  }
+
+  .top {
+    flex-direction: row;
+    gap: 58px;
+  }
+
+  .contact {
+    width: 296px;
+    max-width: none;
+  }
+
+  .address,
+  .contactLine,
+  .social,
+  .support {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .address {
+    font-family: inherit;
+    margin-bottom: 12px;
+  }
+
+  .support {
+    height: 36px;
+    margin-top: 12px;
+    padding: 10px;
+  }
+
+  .primaryGroups {
+    width: auto;
+    flex: 1;
+    gap: 20px;
+  }
+
+  .primaryGroups .group {
+    width: auto;
+    flex: 1 1 0;
+  }
+
+  .groupHeading {
+    padding: 10px 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .groupLinks li,
+  .primaryGroups .groupLinks li {
+    padding: 4px 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .link {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .rule {
+    background: transparent;
+  }
+
+  .ruleUpper {
+    margin-top: 40px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 0;
+    margin-top: 0;
+  }
+
+  .columns .group {
+    width: auto;
+  }
+
+  /* Stocks — a 12/20 SemiBold label 8 off two rows of the index, each entry
+     a 32-tall cell with no dividers, the rows 12 apart. */
+  .stocks {
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .stocksHeading {
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    padding-top: 6px;
+  }
+
+  .letters {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .letters li,
+  .letters li:last-child {
+    border: 0;
+  }
+
+  .letter {
+    height: 32px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: #ffffff;
+  }
+
+  /* Footer Section — 214x44 chips, 24 apart both ways, 12/16 labels inside a
+     #61799b hairline on a 6 radius. */
+  .chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .chip {
+    height: 44px;
+    line-height: 2.625rem;
+    border-color: #61799b;
+    border-radius: 6px;
+    font-size: 0.75rem;
+  }
+
+  .legal p {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
 /* --- mobile --------------------------------------------------------------- */
 
 @media (max-width: 767px) {

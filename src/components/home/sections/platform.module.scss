@@ -175,6 +175,75 @@
   }
 }
 
+/* Next Gen + How to invest Section 2:48150 (Sprint 1 Tablet) — a centred
+   28/36 head over a 16/24 line, the tabs centred 24 under it, then the 387
+   panel first and the three steps under it: 12-padded containers 12 apart,
+   a 20/28 title over 14/20 copy. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding: 32px var(--sb-gutter);
+  }
+
+  .head {
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    letter-spacing: 0;
+  }
+
+  .subtext {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .tabs {
+    margin: 24px 0;
+  }
+
+  /* This instance labels its tabs in Poppins 12/16, unlike the others. */
+  .tabs button {
+    font-family: var(--sb-font-body);
+    line-height: 1rem;
+  }
+
+  .body {
+    gap: 24px;
+  }
+
+  .panel {
+    order: -1;
+    height: 387px;
+    border-radius: 14.56px;
+  }
+
+  .panelLayer {
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .steps {
+    gap: 12px;
+  }
+
+  .steps li {
+    padding: 12px;
+  }
+
+  .stepTitle {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .stepBody {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
 /* Market news 0:59050 — 40 of head room, 24 under the heading and under the
    tabs, then the panel above the steps rather than beside them. */
 @media (max-width: 767px) {

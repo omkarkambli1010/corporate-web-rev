@@ -72,8 +72,16 @@ export default function FaqSection({ content = DEFAULT_CONTENT }: { content?: Fa
                   />
                 </button>
               </h3>
-              <div id={`faq-answer-${i}`} className={styles.answer} hidden={open !== i}>
-                <p className={styles.answerText}>{faq.answer}</p>
+              {/* Kept mounted so the row can animate open and shut, with the
+                  same linear 300ms Smart Animate as Invest with a purpose;
+                  inert takes a shut answer out of the tab order and the
+                  accessibility tree, as `hidden` did. */}
+              <div className={styles.reveal} inert={open !== i}>
+                <div className={styles.revealInner}>
+                  <div id={`faq-answer-${i}`} className={styles.answer}>
+                    <p className={styles.answerText}>{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             </li>
           ))}

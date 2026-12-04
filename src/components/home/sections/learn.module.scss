@@ -133,6 +133,38 @@ a.thumb:hover .playCircle {
   color: var(--sb-text-tertiary);
 }
 
+/* Learn before you invest 2:48151 (Sprint 1 Tablet) — 32/40 padding, a 481
+   tab track 20 either side, and 296-wide cards 16 apart: a 166 thumbnail, 12,
+   then a 16/24 Medium title on text/display. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    --rail-card-gap: 16px;
+    padding: 32px var(--sb-gutter);
+  }
+
+  .tabs {
+    margin: 20px 0;
+  }
+
+  .tabs > div {
+    width: 481px;
+  }
+
+  .card {
+    width: 296px;
+  }
+
+  .link img {
+    height: 166px;
+  }
+
+  .link h3 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--sb-text-display);
+  }
+}
+
 @media (max-width: 767px) {
   /* Learn & Educate 0:66064 — the 360 frame grounds the band in primary/50
      rather than the wide page's neutral/50. */

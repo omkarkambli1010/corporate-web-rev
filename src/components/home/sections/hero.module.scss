@@ -502,6 +502,148 @@
   }
 }
 
+/* --- tablet 768–1023 (Sprint 1 Tablet, Home_Tablet 2:48224) --------------- */
+
+/* A 375 copy column over the 338 form on the left, the phone on the right
+   from y94 to the watermarks, TRADE / INVEST across the 688 at 80/120, and
+   the three KPIs as equal 212x130 tiles 20 apart under them. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    grid-template-columns: minmax(0, 375px) minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 24px;
+    padding: 14px var(--sb-gutter) 42px;
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 12px;
+  }
+
+  /* Heading H1 36/46 — the lead Regular, the claims SemiBold. The claims are
+     laid out 503 wide and run over the phone's empty left edge, so they hold
+     two lines rather than the three the 375 column would force. */
+  .title {
+    gap: 0;
+    width: min(503px, calc(100vw - 2 * var(--sb-gutter)));
+    font-size: 2.25rem;
+    line-height: 2.875rem;
+    letter-spacing: 0;
+  }
+
+  .rotatorItem {
+    letter-spacing: 0;
+  }
+
+  .rotator {
+    --rotator-step: 92px;
+    --rotator-window: 92px;
+  }
+
+  /* Paragraph — Inter 16/24 on text/tertiary, 307 wide. */
+  .subtext {
+    max-width: 320px;
+    font-family: var(--sb-font-data);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--sb-text-tertiary);
+  }
+
+  /* Mockup — the phone sits flush right, its top level with the headline.
+     Auto placement makes the whole hero, not one grid area, its containing
+     block (an absolute grid child with a grid-row/-column is sized to that
+     area instead). */
+  .mockup {
+    position: absolute;
+    grid-column: auto;
+    grid-row: auto;
+    top: 0;
+    right: var(--sb-gutter);
+    left: auto;
+    width: 320px;
+    max-width: none;
+  }
+
+  .mockup img {
+    max-width: none;
+    margin: 0;
+  }
+
+  .form {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 338px;
+  }
+
+  .kpis {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: -4px 0 0;
+  }
+
+  /* TRADE / INVEST — Poppins SemiBold 80/120 across the full 688. */
+  .watermarks {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .watermark {
+    font-size: 5rem;
+    line-height: 7.5rem;
+  }
+
+  /* KPI — 130 tall on primary/50, a 44/52 Inter Bold value over an 18/24
+     label, both centred. `dt` is bold in Bootstrap's reboot. */
+  .kpi,
+  .kpi:nth-child(1),
+  .kpi:nth-child(2),
+  .kpi:nth-child(3) {
+    min-width: 0;
+    height: 130px;
+    padding: 27px 8px;
+    align-items: center;
+    text-align: center;
+    border-radius: var(--sb-radius-12);
+  }
+
+  .kpiValue {
+    height: 52px;
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 3.25rem;
+  }
+
+  .kpiRating {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .kpiRating img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .kpiLogo {
+    justify-content: center;
+    height: 52px;
+  }
+
+  .kpiLogo img {
+    height: 39px;
+  }
+
+  .kpiLabel {
+    font-family: var(--sb-font-data);
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+}
+
 /* --- mobile -------------------------------------------------------------- */
 
 @media (max-width: 767px) {

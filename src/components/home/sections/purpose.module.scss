@@ -35,6 +35,13 @@
   flex-direction: column;
 }
 
+/* The wrappers that animate a goal open and shut on the 360 frame. The 1440
+   frame never collapses, so there they drop out of the layout entirely. */
+.reveal,
+.revealInner {
+  display: contents;
+}
+
 /* Only the 360 frame collapses a goal, so the toggle only exists there. */
 .toggle {
   display: none;
@@ -144,7 +151,62 @@
   }
 }
 
-/* Market news 0:58378 / Plan Your Future Listing 0:58385 — one column, 24
+/* Frame 2147226148 2:43669 (Sprint 1 Tablet) — 32/40 padding, 24 under the
+   head, and the four goals as a sideways-scrolling row of 297-wide cards 16
+   apart: a 166 art tile, a 16/24 title over its 12/16 lede, 12/16 tags 8
+   apart, and a 44-tall button, 12 between each. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding: 32px var(--sb-gutter);
+  }
+
+  .grid {
+    display: flex;
+    gap: 16px;
+    margin: 24px calc(-1 * var(--sb-gutter)) 0 0;
+    padding-right: var(--sb-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 297px;
+    scroll-snap-align: start;
+  }
+
+  .art {
+    height: 166px;
+    border-radius: var(--sb-radius-12);
+  }
+
+  .cardTitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .lede {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .points {
+    gap: 8px;
+  }
+
+  .body :global(a),
+  .body button {
+    font-family: var(--sb-font-data);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
+/* Market news 1:92738 / Plan Your Future Listing 1:92740 — one column, 24
    under the heading, and the goals separated by their own hairline rather
    than by a gap. */
 @media (max-width: 767px) {
@@ -152,6 +214,12 @@
     /* Title + sutext 0:58380 — a 288 text column with the arrow hard against
        it, not the 272/24 split the other 360 heads use. */
     --sh-gap: 8px;
+    /* Title + sutext 1:92739 — Heading H1 24/32 over a 14/20 paragraph. */
+    --sh-title-m-size: 1.5rem;
+    --sh-title-m-lh: 2rem;
+    --sh-arrow-m-size: 24px;
+    --sh-sub-m-size: 0.875rem;
+    --sh-sub-m-lh: 1.25rem;
     padding: 40px var(--sb-gutter);
   }
 
@@ -164,8 +232,9 @@
   /* Retirement Planning 0:17872 — the open goal stacks at 6, closes on 12.5
      of clearance and carries the rule; the last row drops the rule. */
   .card {
-    gap: 6px;
-    padding-bottom: 12.5px;
+    gap: 0;
+    padding-bottom: 12px;
+    transition: padding 0.3s linear;
     border-bottom: 0.5px solid rgba(41, 32, 117, 0.4);
   }
 
@@ -181,30 +250,83 @@
     padding-bottom: 8.5px;
   }
 
-  .collapsed .art,
-  .collapsed .body {
-    display: none;
+  /* Smart Animate, linear, 300ms — the prototype's ON_CLICK on each plus
+     swaps the open variant. The art and the body grow from a 0fr row to their
+     own height (and back), fading as they go; inert keeps a shut goal's CTA
+     out of the tab order. */
+  .reveal {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 0.3s linear,
+      opacity 0.3s linear;
+  }
+
+  .revealInner {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .collapsed .reveal {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  /* The title row is 21 tall when open and 40 when shut, where it has to
+     hold the toggle; the toggle rides over it so the two can cross-fade. */
+  .cardHead {
+    position: relative;
+    min-height: 21px;
+    transition: min-height 0.3s linear;
+  }
+
+  .collapsed .cardHead {
+    min-height: 40px;
+  }
+
+  /* Frame 2147225998 — the title runs 282 of the 328 row, clear of the plus. */
+  .cardTitle {
+    padding-right: 46px;
   }
 
   /* Only a closed goal carries the plus — the open one has nothing to open,
      since the listing always leaves exactly one of the four showing. */
-  .collapsed .toggle {
+  .toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
     display: inline-flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    transition:
+      opacity 0.3s linear,
+      visibility 0s linear 0.3s;
   }
 
-  /* Image & Icon 0:17873 — 384:216 on surface/tertiary, 12px radius. */
+  .collapsed .toggle {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s linear;
+  }
+
+  /* Image & Icon I1:92740;6126:101295 — 328x184, 12px radius. The exported
+     art already carries its tile and centred illustration, so it fills the
+     box with no padding of its own. */
   .art {
-    aspect-ratio: 384 / 216;
+    aspect-ratio: 328 / 184;
     height: auto;
     padding: 0;
+    margin-bottom: 6px;
     border-radius: var(--sb-radius-12);
-    margin-bottom: 0;
   }
 
-  /* 0:18168 / 0:18169 — the title drops to body size here and sits 4 above
-     the lede, both in the body family rather than the sub-heading one. */
+  /* Frame 2147225998 — on the 360 frame the goal copy, tags and CTA all set in
+     Inter: the title at 16/21 sits 4 above a 14/20 lede. */
   .cardTitle {
-    font-family: var(--sb-font-body);
+    font-family: var(--sb-font-data);
     font-weight: 400;
     font-size: 1rem;
     line-height: 1.3125rem;
@@ -212,15 +334,39 @@
 
   .body {
     gap: 6px;
+    padding-top: 6px;
   }
 
   .lede {
     margin: -2px 0 0;
   }
 
+  .lede {
+    font-family: var(--sb-font-data);
+  }
+
   .points {
     gap: 6px;
     margin: 0;
+  }
+
+  .points li {
+    font-family: var(--sb-font-data);
+  }
+
+  /* Buttons I1:92740;6126:101277 — 44 tall, Inter 14/21. */
+  .body > :last-child {
+    font-family: var(--sb-font-data);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .card,
+  .reveal,
+  .cardHead,
+  .toggle,
+  .collapsed .toggle {
+    transition: none;
   }
 }
 

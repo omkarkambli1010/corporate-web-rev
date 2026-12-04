@@ -63,6 +63,11 @@
   cursor: pointer;
 }
 
+/* The padding change rides the same 300ms as the answer below. */
+.question {
+  transition: padding 0.3s linear;
+}
+
 /* Opening the row lifts the padding to the 24 the expanded item uses. */
 .open .question {
   padding: 24px 24px 0;
@@ -79,6 +84,34 @@
    keeps the measure clear of the 24px toggle, as the Figma Text column does. */
 .answer {
   padding: 16px 48px 24px 24px;
+}
+
+/* Smart Animate, linear, 300ms — the answer grows from a 0fr row to its own
+   height and fades in, and runs the same way back when the row shuts. */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s linear,
+    opacity 0.3s linear;
+}
+
+.open .reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.revealInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question,
+  .reveal {
+    transition: none;
+  }
 }
 
 .answerText {
@@ -99,6 +132,12 @@
     align-items: center;
     gap: 24px;
     padding: 80px var(--sb-gutter);
+  }
+
+  /* FAQ 2:44878 (Home, Sprint 1 Tablet) sits on 40 top and bottom, where the
+     About tablet frame gives it 80. */
+  :global(.sb-home) .inner {
+    padding-block: 40px;
   }
 
   .aside {
@@ -128,6 +167,11 @@
     padding: 12px 0;
     font-size: 1.125rem;
     line-height: 1.5rem;
+  }
+
+  /* FAQ-item on the home tablet frame — Medium 18/24 on text/primary. */
+  :global(.sb-home) .question {
+    color: var(--sb-text-primary);
   }
 
   .open .question {

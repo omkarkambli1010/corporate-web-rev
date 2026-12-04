@@ -35,12 +35,13 @@
   line-height: 2.5rem;
 }
 
-/* 768 frames. */
+/* 768 frames. A section whose tablet frame sets another size (IPOs: 40/48)
+   overrides --sh-title-t-size and --sh-title-t-lh on its scope. */
 @media (min-width: 768px) and (max-width: 1023px) {
   .section,
   .medium {
-    font-size: 2.25rem;
-    line-height: 2.875rem;
+    font-size: var(--sh-title-t-size, 2.25rem);
+    line-height: var(--sh-title-t-lh, 2.875rem);
   }
 }
 

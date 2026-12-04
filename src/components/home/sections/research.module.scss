@@ -87,6 +87,56 @@
   }
 }
 
+/* Frame 2147226146 2:44880 (Sprint 1 Tablet) — 32/40 padding, the tabs 20
+   either side, and the reports as a sideways-scrolling row of 296x249 cards
+   16 apart that runs off the right edge, with no pagination row: a 175 cover,
+   8, a two-line 16/24 title, 2, a 12/16 date. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding: 32px var(--sb-gutter);
+  }
+
+  .tabs {
+    margin: 20px 0;
+  }
+
+  .grid {
+    display: flex;
+    gap: 16px;
+    min-width: 0;
+    margin-right: calc(-1 * var(--sb-gutter));
+    padding-right: var(--sb-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 296px;
+    scroll-snap-align: start;
+  }
+
+  .cover {
+    height: 175px;
+  }
+
+  .title {
+    flex: 0 0 auto;
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .date {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
 /* Pagination 0:66038 — mobile only; the desktop grid shows every card. */
 .footer {
   display: none;

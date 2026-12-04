@@ -24,7 +24,7 @@ import "./sbi-home.scss";
  */
 export default function HomeComponent() {
   return (
-    <div className={`sb-scope ${poppins.variable} ${inter.variable}`}>
+    <div className={`sb-scope sb-home ${poppins.variable} ${inter.variable}`}>
       <HeroSection />
       <MarketPulse />
       <BentoSection />

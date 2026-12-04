@@ -144,111 +144,157 @@
   color: var(--sb-text-display);
 }
 
-/* The deadline line is a 360-only part of the card. */
-.closing {
-  display: none;
+/* Why SBI 2:43354 (Sprint 1 Tablet) — the 1440 card at its 421 width, set in
+   Poppins 14/20 throughout, under a 40/48 head on 32/40 of padding. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    --sh-title-t-size: 2.5rem;
+    --sh-title-t-lh: 3rem;
+    padding: 32px var(--sb-gutter);
+  }
+
+  .tabs {
+    margin: 20px 0;
+  }
+
+  .name,
+  .facts dt,
+  .facts dd,
+  .listing,
+  .actions .cta {
+    font-family: var(--sb-font-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* `dt` is bold in Bootstrap's reboot, which the label is not. */
+  .facts dt {
+    font-weight: 400;
+  }
+
+  .chip {
+    font-family: var(--sb-font-body);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .listing {
+    padding: 8px 10px;
+  }
 }
 
-/* IPO's 0:58747 — 40 of head room on mobile, not 24, the tabs and the rail
-   24 apart, and a 328 card. */
+/* IPOs list 1:93097 — the 360 card is the 1440 one scaled down: same divider,
+   both CTAs and the tinted listing strip, on a 242 card set in Poppins at 12/16
+   so the next card peeks in from the right. */
 @media (max-width: 767px) {
+  /* Title + sutext 1:93098 — Heading H1 at 24/32 with the arrow 8 off it. */
   .inner {
-    /* column 0:58755 — the 328 IPO cards sit 8 apart (x0 / 336), not the 16
-       the other 360 rails use. */
-    --rail-card-gap: 8px;
-    padding: 40px var(--sb-gutter) 20px;
+    --sh-gap: 8px;
+    --sh-title-m-size: 1.5rem;
+    --sh-title-m-lh: 2rem;
+    --sh-arrow-m-size: 24px;
+    padding: 32px var(--sb-gutter);
   }
 
   .tabs {
     margin: 24px 0;
   }
 
-  /* IPO Card 0:58757 — a full 328 card, so the 82vw cap the wide rail uses to
-     let the next card peek has to come off; the rail's own bleed already
-     leaves the 8 of the next card showing. */
-  .card {
-    width: 328px;
-    max-width: none;
+  /* Segmented Tabs 1:93099 — three equal 108 tabs with Poppins 12/16 labels,
+     so all three fit the 328 track instead of the last one scrolling off. */
+  .tabs > div {
+    width: 100%;
   }
 
-  /* header 0:58758 is a 20-tall row that runs straight into the fact rows —
-     the 1440 card's rule under the name is not on the 360 one. */
-  .divider {
-    display: none;
-  }
-
-  /* header 0:58758 — a 20-tall row: the name sets 16/20 here rather than the
-     1440 card's 16/24, and the chip rides over it. */
-  .cardHead {
-    height: 20px;
-    align-items: center;
-  }
-
-  .name {
-    line-height: 1.25rem;
-  }
-
-  .chip {
-    min-height: 23px;
-    padding: 2px 7px;
-  }
-
-  /* Frame 2147226082 0:58777 — two 40-tall rows 8 apart, each a 16-tall
-     subhead over a 20-tall title on a 4 gap. `dt` is bold in Bootstrap's
-     reboot, which the label is not. */
-  .facts > div {
-    height: 40px;
-    gap: 4px;
-  }
-
-  .facts dt {
-    font-weight: 400;
+  .tabs button {
+    flex: 1 1 0;
+    padding: 0 8px;
+    font-family: var(--sb-font-body);
     font-size: 0.75rem;
     line-height: 1rem;
   }
 
-  /* Buttons 0:58799 — one 296x36 Apply across the card. */
-  .actions {
-    grid-template-columns: 1fr;
+  /* Open IPO 1:93101 — 242 wide, 12px radius; the rail's 16 gap is the 360
+     default, so no override. */
+  .card {
+    width: 242px;
+    max-width: none;
+    border-radius: var(--sb-radius-12);
   }
 
-  .knowMore {
-    display: none;
-  }
-
-  .actions > * {
-    height: 36px;
-    min-height: 36px;
-  }
-
-  /* Frame 2147226080 0:58806 — a 24-tall deadline over a 16-tall listing note
-     4 below it, the pair closing the card on its 16 of bottom padding. */
-  .closing {
-    display: block;
-    margin: 0;
-    padding: 1px 10px;
-    border: 1px solid var(--sb-primary-pink);
-    border-radius: var(--sb-radius-4);
-    font-family: var(--sb-font-data);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--sb-primary-pink);
-    text-align: center;
-  }
-
+  /* IPO I1:93101;20177:70368 — 12 padding and 12 between blocks. */
   .cardBody {
     gap: 12px;
-    padding: 16px 16px 0;
+    padding: 12px;
+    border-radius: var(--sb-radius-12) var(--sb-radius-12) 0 0;
   }
 
-  /* On mobile the listing note sits on the card rather than on the tinted
-     strip the 1440 card ends with. */
+  /* Title — a 24-tall row, the chip centred on the name. */
+  .cardHead {
+    align-items: center;
+    min-height: 24px;
+    gap: 4px;
+  }
+
+  .name {
+    font-family: var(--sb-font-body);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  /* Tags+Icon — 24 tall, 8/4 padding inside a 1px stroke. */
+  .chip {
+    min-height: 24px;
+    padding: 3px 7px;
+    font-family: var(--sb-font-body);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  /* Info — two 48-tall rows 8 apart, a 16 label over a 16 value on 8. `dt` is
+     bold in Bootstrap's reboot, which the label is not. */
+  /* Each column hugs its content and the pair splits the row, as the Info
+     frames do — equal halves wrapped "13,800/100 Shares". */
+  .facts {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .facts dd {
+    white-space: nowrap;
+  }
+
+  .facts > div {
+    height: 48px;
+    gap: 8px;
+  }
+
+  .facts dt,
+  .facts dd {
+    font-family: var(--sb-font-body);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .facts dt {
+    font-weight: 400;
+  }
+
+  /* CTAs — two 36-tall buttons (the M size) 8 apart. */
+  .actions .cta {
+    min-height: 36px;
+    max-height: 36px;
+    padding: 10px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  /* Bottom Highlight — primary/100 strip, 12/6 padding, 12px bottom corners. */
   .listing {
-    padding: 4px 16px 16px;
-    border: 0.5px solid var(--sb-stroke-default);
-    border-top: 0;
-    border-radius: 0 0 var(--sb-radius-16) var(--sb-radius-16);
-    background: var(--sb-surface-primary);
+    padding: 6px 12px;
+    border-radius: 0 0 var(--sb-radius-12) var(--sb-radius-12);
+    font-family: var(--sb-font-body);
     font-size: 0.75rem;
     line-height: 1rem;
   }

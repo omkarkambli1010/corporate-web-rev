@@ -280,6 +280,128 @@
   }
 }
 
+/* --- tablet 768–1023: Services 2:43350 ------------------------------------ */
+
+/* Two folds of two 336x338 cards, 16 across and 36 down, under a left-set
+   40/48 head. Each card is 32/24 padded on an 18 radius with a 20/28 Medium
+   title; the margin card drops its 4x copy and keeps only the scale. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .head {
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+
+  .subtext {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .grid {
+    gap: 36px;
+  }
+
+  .rowOne,
+  .rowTwo {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    height: 338px;
+    padding: 32px 24px;
+    border-radius: 18px;
+  }
+
+  .cardHead {
+    gap: 8px;
+  }
+
+  .cardTitle {
+    font-family: var(--sb-font-subheading);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: 0;
+  }
+
+  .arrow {
+    --rive-arrow-size: 32px;
+  }
+
+  .arrow svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .leverage {
+    display: none;
+  }
+
+  /* Margin trade animation — 299 wide, 19 in from the card's left edge. */
+  .scaleArt {
+    left: 19px;
+    right: auto;
+    width: 299px;
+    max-width: none;
+  }
+
+  .nriPhone {
+    right: 41px;
+    width: 253px;
+    max-width: none;
+  }
+
+  .indiaArt {
+    width: 192px;
+    max-width: none;
+  }
+
+  /* STATS — a 25.6/32.4 SemiBold value over a 9.3/13.3 label, 24 in and 23
+     up from the card's corner. */
+  .branches {
+    left: 21px;
+    bottom: 23px;
+  }
+
+  .branches > div {
+    padding: 0 8px;
+  }
+
+  .branches dd {
+    font-size: 1.6rem;
+    line-height: 2.025rem;
+    letter-spacing: 0;
+  }
+
+  .branches dt {
+    font-size: 0.5813rem;
+    line-height: 0.8313rem;
+  }
+
+  /* The exported phone carries clear space on its right, so the image runs
+     past the card edge to put the handset itself at 517–693 as drawn. */
+  .basketPhone {
+    right: -57px;
+    width: 273px;
+    max-width: none;
+  }
+}
+
 /* --- mobile -------------------------------------------------------------- */
 
 @media (max-width: 767px) {

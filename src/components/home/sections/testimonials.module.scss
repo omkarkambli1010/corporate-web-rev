@@ -336,6 +336,133 @@
   }
 }
 
+/* Testimonials_Tab 2:44874 (Sprint 1 Tablet) — the 768 frame keeps the 1440
+   deck rather than the lone card the 1023 rule above falls back to: a
+   472x242 stack between two 44 arrows 60 off it, the front card 438x242 at
+   x17 and the resting pair 416x230, 6 down, at x0 and x56. Every card is
+   primary/50 on a 16/24 pad and an 8 radius; there is no pagination row. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    padding: 32px var(--sb-gutter);
+  }
+
+  .title {
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 2.875rem;
+    letter-spacing: 0;
+  }
+
+  .stage {
+    height: auto;
+    padding-top: 32px;
+  }
+
+  .row {
+    gap: 60px;
+  }
+
+  .stack {
+    width: 472px;
+    height: 242px;
+  }
+
+  .left,
+  .right {
+    display: flex;
+  }
+
+  .card {
+    position: absolute;
+    padding: 16px 24px;
+    background: var(--sb-surface-secondary);
+    border-color: var(--sb-divider);
+    border-width: 1px;
+    border-radius: var(--sb-radius-8);
+    transition:
+      left 0.3s linear,
+      top 0.3s linear,
+      width 0.3s linear,
+      height 0.3s linear;
+  }
+
+  .front {
+    left: 17px;
+    top: 0;
+    width: 438px;
+    height: 242px;
+  }
+
+  .left,
+  .right {
+    top: 6px;
+    width: 416px;
+    height: 230px;
+  }
+
+  .left {
+    left: 0;
+  }
+
+  .right {
+    left: 56px;
+  }
+
+  .card blockquote p {
+    font-family: var(--sb-font-body);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+  }
+
+  .cardRule {
+    display: none;
+  }
+
+  .avatar,
+  .left .avatar,
+  .right .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--sb-radius-4);
+  }
+
+  .card figcaption,
+  .left figcaption,
+  .right figcaption {
+    gap: 12px;
+  }
+
+  .arrow,
+  .arrow svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The frame draws no pagination row, but the pill is the carousel's live
+     region, so the row is hidden visually and stays in the accessibility
+     tree; the 44 arrows either side of the deck do the paging. */
+  .footer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Its arrows would take focus while invisible; the deck's own pair pages. */
+  .footer .pageArrow {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
 @media (max-width: 767px) {
   /* What our client say 0:66110 — 40 of head room on mobile, not 24. */
   .inner {

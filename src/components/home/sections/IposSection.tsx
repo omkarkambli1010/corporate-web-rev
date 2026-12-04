@@ -8,7 +8,7 @@ import SegmentedTabs from "@/components/ui/SegmentedTabs";
 import { IPOS, IPO_TABS } from "@/constants/sbi-home";
 import styles from "./ipos.module.scss";
 
-/** IPOs — desktop Why SBI 1:58378, mobile IPO's 0:46855. */
+/** IPOs — desktop Why SBI 1:58378, mobile IPOs list 1:93097. */
 export default function IposSection() {
   const [tab, setTab] = useState<string>(IPO_TABS[0]);
 
@@ -55,17 +55,13 @@ export default function IposSection() {
                 </dl>
 
                 <div className={styles.actions}>
-                  <SbButton block>Apply</SbButton>
-                  <SbButton variant="secondary" block className={styles.knowMore}>
+                  <SbButton block className={styles.cta}>
+                    Apply
+                  </SbButton>
+                  <SbButton variant="secondary" block className={styles.cta}>
                     Know More
                   </SbButton>
                 </div>
-
-                {/* Frame 2147226080 0:58806 — the 360 card closes on the
-                    deadline; the 1440 card has no room for it. */}
-                <p className={styles.closing}>
-                  {ipo.closingNote} {ipo.closingDate}
-                </p>
               </div>
 
               <p className={styles.listing}>

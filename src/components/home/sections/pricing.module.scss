@@ -160,6 +160,32 @@
   }
 }
 
+/* Pricing 2:44561 (Sprint 1 Tablet) — the three plans side by side as 219
+   columns 16 apart, 42 under the head; each feature is a 12/16 Medium line
+   beside a 24 tick, 4 apart, the list 12 apart and 16 under the price. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 42px;
+  }
+
+  .cardHead {
+    padding-bottom: 8px;
+  }
+
+  .features li {
+    gap: 4px;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .tick {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 @media (max-width: 767px) {
   /* Pricing Plans 0:66157 — the 360 frame runs the band from primary/50 at the
      title down to a primary/200-deep floor under the third card, where the

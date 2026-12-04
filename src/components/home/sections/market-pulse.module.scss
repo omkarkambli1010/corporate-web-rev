@@ -154,6 +154,45 @@
   transform: translateX(4px);
 }
 
+/* --- tablet 768–1023: Live market 2:48259 ---------------------------------- */
+
+/* The 768 frame lifts the title onto its own 46-tall row with the arrow (and
+   the pause control) at the right, 12 above the 58-tall ticker, all on 20/40
+   of padding — a 156-tall band. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "title play arrow"
+      "ticker ticker ticker";
+    row-gap: 12px;
+    column-gap: 12px;
+    padding: 20px var(--sb-gutter);
+  }
+
+  .title {
+    grid-area: title;
+    line-height: 2.875rem;
+    letter-spacing: 0;
+  }
+
+  .arrow {
+    grid-area: arrow;
+    align-self: start;
+    --rive-arrow-size: 32px;
+  }
+
+  .ticker {
+    grid-area: ticker;
+  }
+
+  .toggle {
+    grid-area: play;
+    align-self: start;
+  }
+}
+
 /* --- mobile: title row above the ticker ---------------------------------- */
 
 @media (max-width: 767px) {

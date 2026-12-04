@@ -118,6 +118,81 @@
   }
 }
 
+/* Market & news Dark 2:44560 (Sprint 1 Tablet) — a 36/46 head over a 20/28
+   line, 44 above four identical 167-tall rows 16 apart: a 297x167 image on
+   an 8 radius, 16, then an 18/24 Medium title with its 14/20 stamp pinned
+   to the bottom of the row. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .head {
+    margin-bottom: 44px;
+  }
+
+  .title {
+    font-size: 2.25rem;
+    line-height: 2.875rem;
+    letter-spacing: 0;
+  }
+
+  .subtext {
+    color: #ccd9e8;
+  }
+
+  .arrow {
+    --rive-arrow-size: 32px;
+  }
+
+  .arrow svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .grid,
+  .list {
+    gap: 16px;
+  }
+
+  .lead,
+  .item {
+    display: grid;
+    grid-template-columns: 297px minmax(0, 1fr);
+    column-gap: 16px;
+    height: 167px;
+  }
+
+  .lead {
+    grid-template-rows: 1fr auto;
+  }
+
+  .lead img {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .lead img,
+  .item img {
+    height: 167px;
+    border-radius: 8px;
+  }
+
+  .leadTitle,
+  .item h3 {
+    margin: 0;
+    max-height: 120px;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .item > div {
+    height: 167px;
+  }
+
+  .stamp {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #ccd9e8;
+  }
+}
+
 @media (max-width: 767px) {
   /* The 360 frame carries no subtext in this section head. */
   .head p {

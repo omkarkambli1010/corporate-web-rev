@@ -183,6 +183,63 @@
   }
 }
 
+/* Boiler Plate (Footer 2:44879, Sprint 1 Tablet) — a 688x268 card on a 20
+   radius, padded 24/32/32/32, holding a 373 column: a 36/46 two-line heading
+   4 over its 16/24 copy, the 228 button 24 under the pair, and the handset
+   on the right reaching ~152 above the card. The wide rule's
+   `100% - 638px` column would leave the copy 50px wide here. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .promo {
+    padding: 255px var(--sb-gutter) 40px;
+    /* The handset runs to the card's right edge; clip what passes the band
+       sideways without cutting off its overhang at the top. */
+    overflow-x: clip;
+  }
+
+  /* Full gutter-to-gutter width like every other band, not the 688
+     --sb-content cap, which left it narrower than its neighbours past 768. */
+  .card {
+    max-width: none;
+    height: 268px;
+    border-radius: 20px;
+  }
+
+  .copy {
+    top: 24px;
+    left: 32px;
+    transform: none;
+    gap: 24px;
+    width: 373px;
+    max-width: calc(100% - 64px);
+  }
+
+  .mobileBreak {
+    display: inline;
+  }
+
+  .title {
+    font-size: 2.25rem;
+    line-height: 2.875rem;
+    letter-spacing: 0;
+  }
+
+  .body {
+    margin-top: -20px;
+  }
+
+  /* The handset spans x370–690 of the card and stands ~110 over its top;
+     scaling the chain from its bottom-right corner, then lifting it, puts it
+     there and clear of the 373 copy column. */
+  .phoneWindow {
+    transform: translate(60px, -12px) scale(0.72);
+  }
+
+  .fade {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+}
+
 @media (max-width: 767px) {
   /* Boiler Plate I0:21341;18563:5352 — a 360x659 block holding a 328x619 card
      at 16/40 on a 20px radius. Everything inside the card is stated as a share
