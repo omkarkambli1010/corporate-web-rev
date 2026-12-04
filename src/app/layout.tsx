@@ -101,7 +101,7 @@ export default function RootLayout({
             Keys match STORAGE_KEYS in src/context/AccessibilityContext.tsx. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var d=document.documentElement,t=${THEME_SWITCH_ENABLED}&&localStorage.getItem("sbisecurities-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);d.setAttribute("data-bs-theme",t)}var f=Number(localStorage.getItem("sbisecurities-font-size"));if(f>=14&&f<=22){d.style.setProperty("--font-size-base",f+"px");if(f>16)d.setAttribute("data-text-size","large")}}catch(e){}})()`,
+            __html: `(function(){try{var d=document.documentElement,t=${THEME_SWITCH_ENABLED}&&localStorage.getItem("sbisecurities-theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);d.setAttribute("data-bs-theme",t)}var f=Number(localStorage.getItem("sbisecurities-font-size"));if(f>=14&&f<=22){d.style.setProperty("--font-size-base",f+"px");if(f>16)d.setAttribute("data-text-size","large")}var p=JSON.parse(localStorage.getItem("sbisecurities-a11y")||"{}"),m={highContrast:"contrast",invert:"invert",highlightLinks:"links",textSpacing:"spacing",lineHeight:"lineheight",hideImages:"hide-images",bigCursor:"cursor"};for(var k in m)if(p[k]===true)d.setAttribute("data-a11y-"+m[k],"");if(["low","high","gray"].indexOf(p.saturation)>-1)d.setAttribute("data-a11y-saturation",p.saturation)}catch(e){}})()`,
           }}
         />
       </head>

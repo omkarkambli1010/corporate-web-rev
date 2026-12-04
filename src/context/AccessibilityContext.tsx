@@ -15,7 +15,36 @@ import { THEME_SWITCH_ENABLED } from "@/config/features.config";
 
 type ThemeMode = "light" | "dark";
 
+export type Saturation = "normal" | "low" | "high" | "gray";
+
+/** Display aids. Each one is mirrored on <html> as a data-a11y-* attribute
+ *  that src/styles/_accessibility.scss reacts to. */
+export type DisplayPrefs = {
+  highContrast: boolean;
+  invert: boolean;
+  saturation: Saturation;
+  highlightLinks: boolean;
+  textSpacing: boolean;
+  lineHeight: boolean;
+  hideImages: boolean;
+  bigCursor: boolean;
+};
+
+export const DEFAULT_PREFS: DisplayPrefs = {
+  highContrast: false,
+  invert: false,
+  saturation: "normal",
+  highlightLinks: false,
+  textSpacing: false,
+  lineHeight: false,
+  hideImages: false,
+  bigCursor: false,
+};
+
 type AccessibilityContextValue = {
+  prefs: DisplayPrefs;
+  setPref: <K extends keyof DisplayPrefs>(key: K, value: DisplayPrefs[K]) => void;
+  resetAll: () => void;
   theme: ThemeMode;
   fontSize: number;
   increaseFontSize: () => void;
@@ -33,7 +62,31 @@ export const MAX_FONT_SIZE = 22;
 export const STORAGE_KEYS = {
   theme: "sbisecurities-theme",
   fontSize: "sbisecurities-font-size",
+  prefs: "sbisecurities-a11y",
 };
+
+const SATURATIONS: Saturation[] = ["normal", "low", "high", "gray"];
+
+/** Reads saved display prefs, ignoring anything that is not the right shape. */
+function parsePrefs(raw: string | null): DisplayPrefs {
+  const prefs = { ...DEFAULT_PREFS };
+  if (!raw) return prefs;
+  try {
+    const saved = JSON.parse(raw) as Partial<Record<keyof DisplayPrefs, unknown>>;
+    (Object.keys(DEFAULT_PREFS) as (keyof DisplayPrefs)[]).forEach((key) => {
+      if (key === "saturation") {
+        if (SATURATIONS.includes(saved.saturation as Saturation)) {
+          prefs.saturation = saved.saturation as Saturation;
+        }
+      } else if (typeof saved[key] === "boolean") {
+        (prefs[key] as boolean) = saved[key] as boolean;
+      }
+    });
+  } catch {
+    /* unreadable: fall back to defaults */
+  }
+  return prefs;
+}
 
 const AccessibilityContext =
   createContext<AccessibilityContextValue | null>(null);
@@ -45,6 +98,7 @@ export function AccessibilityProvider({
 }>) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [fontSize, setFontSize] = useState<number>(DEFAULT_FONT_SIZE);
+  const [prefs, setPrefs] = useState<DisplayPrefs>(DEFAULT_PREFS);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
 
   useEffect(() => {
@@ -68,6 +122,7 @@ export function AccessibilityProvider({
         }
       }
 
+      setPrefs(parsePrefs(window.localStorage.getItem(STORAGE_KEYS.prefs)));
       setPreferencesLoaded(true);
     });
 
@@ -107,6 +162,37 @@ export function AccessibilityProvider({
     window.localStorage.setItem(STORAGE_KEYS.fontSize, String(fontSize));
   }, [fontSize, preferencesLoaded]);
 
+  useEffect(() => {
+    if (!preferencesLoaded) return;
+    const root = document.documentElement;
+    const flag = (name: string, on: boolean) => {
+      if (on) root.setAttribute(name, "");
+      else root.removeAttribute(name);
+    };
+    flag("data-a11y-contrast", prefs.highContrast);
+    flag("data-a11y-invert", prefs.invert);
+    flag("data-a11y-links", prefs.highlightLinks);
+    flag("data-a11y-spacing", prefs.textSpacing);
+    flag("data-a11y-lineheight", prefs.lineHeight);
+    flag("data-a11y-hide-images", prefs.hideImages);
+    flag("data-a11y-cursor", prefs.bigCursor);
+    if (prefs.saturation === "normal") root.removeAttribute("data-a11y-saturation");
+    else root.setAttribute("data-a11y-saturation", prefs.saturation);
+    window.localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(prefs));
+  }, [prefs, preferencesLoaded]);
+
+  const setPref = useCallback(
+    <K extends keyof DisplayPrefs>(key: K, value: DisplayPrefs[K]) => {
+      setPrefs((current) => ({ ...current, [key]: value }));
+    },
+    []
+  );
+
+  const resetAll = useCallback(() => {
+    setPrefs(DEFAULT_PREFS);
+    setFontSize(DEFAULT_FONT_SIZE);
+  }, []);
+
   const increaseFontSize = useCallback(() => {
     setFontSize((currentFontSize) =>
       Math.min(currentFontSize + 2, MAX_FONT_SIZE)
@@ -137,6 +223,9 @@ export function AccessibilityProvider({
 
   const value = useMemo(
     () => ({
+      prefs,
+      setPref,
+      resetAll,
       theme,
       fontSize,
       increaseFontSize,
@@ -147,6 +236,9 @@ export function AccessibilityProvider({
       setDarkTheme,
     }),
     [
+      prefs,
+      setPref,
+      resetAll,
       theme,
       fontSize,
       increaseFontSize,

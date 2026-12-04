@@ -117,6 +117,240 @@
 }
 
 .themeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
     text-align: center;
+
+    > svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.toolGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.toolTile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 10px 8px;
+    text-align: left;
+    color: var(--sb-text-display);
+    background-color: var(--sb-neutral-00);
+    border: 1px solid var(--sb-stroke-default);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.toolIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: #292075;
+    background: linear-gradient(135deg, #e9e7fb, #d2e6fa);
+    border-radius: 12px;
+    transition: background 0.15s, color 0.15s;
+
+    border-radius: 10px;
+
+    > svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.toolLabel {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+}
+
+.toolState {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sb-text-tertiary);
+}
+
+.toolTile[aria-disabled="true"] {
+    border-style: dashed;
+    cursor: default;
+    opacity: 0.75;
+}
+
+.toolTile:hover:not([aria-disabled="true"]) {
+    border-color: var(--sb-primary-700);
+    box-shadow: 0 4px 12px rgb(41 32 117 / 0.12);
+}
+
+.toolTile[aria-pressed="true"] {
+    background-color: var(--sb-primary-100);
+    border-color: var(--sb-primary-700);
+
+    .toolIcon {
+        color: #ffffff;
+        background: linear-gradient(135deg, #3b2fa8, #005bac);
+    }
+
+    .toolState {
+        color: #292075;
+    }
+
+    /* Tick badge so "on" is not shown by colour alone. */
+    &::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 16px;
+        height: 16px;
+        background: #292075 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>") center / 12px no-repeat;
+        border-radius: 50%;
+    }
+}
+
+:global([data-theme="dark"]) {
+    .toolTile[aria-pressed="true"] .toolState {
+        color: #cfd6ff;
+    }
+}
+
+.titleIcon {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-right: 6px;
+
+    > svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 8px;
+    padding: 4px;
+    gap: 4px;
+    background-color: var(--sb-surface-secondary);
+    border-radius: 12px;
+}
+
+.segment {
+    min-height: 40px;
+    padding: 4px 2px;
+    color: var(--sb-text-display);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.segment[aria-pressed="true"] {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b2fa8, #005bac);
+}
+
+.resetAll {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    border: 1px dashed var(--sb-stroke-default);
+    border-radius: 12px;
+    cursor: pointer;
+
+    > svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.resetAll:hover {
+    border-style: solid;
+    border-color: var(--sb-primary-700);
+}
+
+/* Mobile: the panel is the full screen width, so tiles get a tighter fit
+   and the label sits beside the icon. */
+@media (max-width: 575.98px) {
+    .toolGrid {
+        gap: 6px;
+    }
+
+    .toolTile {
+        gap: 6px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .toolIcon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+
+        > svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    .toolLabel {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .toolState {
+        font-size: 10px;
+        line-height: 12px;
+    }
+
+    .toolTile[aria-pressed="true"]::after {
+        top: 6px;
+        right: 6px;
+        width: 14px;
+        height: 14px;
+        background-size: 10px;
+    }
+
+    .segment {
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    .resetAll {
+        min-height: 40px;
+        font-size: 14px;
+    }
+}
+
+/* Tablet: panel is a narrow drawer, keep two columns and a little more air. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .toolTile {
+        padding: 10px;
+    }
 }
