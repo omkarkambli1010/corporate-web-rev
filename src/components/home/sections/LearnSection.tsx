@@ -7,6 +7,16 @@ import SectionHead from "@/components/ui/SectionHead";
 import SegmentedTabs from "@/components/ui/SegmentedTabs";
 import VideoModal from "@/components/ui/VideoModal";
 import { LEARN_TABS, LESSONS, type Lesson } from "@/constants/sbi-home";
+
+export interface LearnContent {
+  title: string;
+  tabs: { label: string; lessons: (Lesson & { image?: string })[] }[];
+}
+
+const DEFAULT_CONTENT: LearnContent = {
+  title: "Learn before you invest",
+  tabs: LEARN_TABS.map((label) => ({ label, lessons: LESSONS })),
+};
 import { parseVideoSource, type VideoSource } from "@/utils/videoSource";
 import styles from "./learn.module.scss";
 
@@ -84,19 +94,13 @@ function LessonThumb({
  * for the chosen tab, a card goes to its detail page, the tabs change as the
  * rail scrolls, and the arrows page that rail.
  */
-export default function LearnSection() {
-  const [tab, setTab] = useState<string>(LEARN_TABS[0]);
+export default function LearnSection({ content = DEFAULT_CONTENT }: { content?: LearnContent }) {
+  const tabLabels = content.tabs.map((t) => t.label);
+  const [tab, setTab] = useState<string>(tabLabels[0] ?? "");
+  const active = content.tabs.find((t) => t.label === tab);
+  /* A tab with no lessons of its own shows the first tab's. */
+  const lessons = active && active.lessons.length > 0 ? active.lessons : (content.tabs[0]?.lessons ?? []);
   const [playing, setPlaying] = useState<{ lesson: Lesson; source: PlayableSource } | null>(null);
-
-  /**
-   * "The tabs changes on scroll" — the rail reports the card in view and the
-   * tabs follow. There are more lessons than tabs, so the card index is mapped
-   * across the tab list rather than paired one to one.
-   */
-  const tabForPage = (page: number) => {
-    const spread = (page - 1) / Math.max(1, LESSONS.length - 1);
-    return LEARN_TABS[Math.round(spread * (LEARN_TABS.length - 1))];
-  };
 
   const tabSlug = tab.toLowerCase().replace(/\s+/g, "-");
 
@@ -105,7 +109,7 @@ export default function LearnSection() {
       <div className={styles.inner}>
         {/* The arrow leads to the listing for whichever tab is chosen. */}
         <SectionHead
-          title="Learn before you invest"
+          title={content.title}
           href={`#learn-${tabSlug}`}
           hrefLabel={`All lessons for ${tab}`}
           titleBreakAfter={2}
@@ -113,7 +117,7 @@ export default function LearnSection() {
 
         <div className={styles.tabs}>
           <SegmentedTabs
-            tabs={LEARN_TABS}
+            tabs={tabLabels}
             active={tab}
             onChange={setTab}
             label="Audience"
@@ -122,16 +126,15 @@ export default function LearnSection() {
         </div>
 
         <CardRail
-          count={LESSONS.length}
+          count={lessons.length}
           label="Lessons"
           showProgress
-          onPageChange={(page) => setTab(tabForPage(page))}
         >
-          {LESSONS.map((lesson, i) => (
+          {lessons.map((lesson, i) => (
             <article className={styles.card} key={`${lesson.title}-${i}`}>
               <LessonThumb
                 lesson={lesson}
-                image={`/figma/learn/lesson-${(i % 4) + 1}.png`}
+                image={lesson.image ?? `/figma/learn/lesson-${(i % 4) + 1}.png`}
                 onPlay={(source) => setPlaying({ lesson, source })}
               />
               <a href={`#lesson-${i + 1}`} className={styles.link}>

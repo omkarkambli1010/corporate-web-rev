@@ -7,7 +7,7 @@ import {
   LargeChevronLeftIcon,
   LargeChevronRightIcon,
 } from "@/components/ui/SbIcons";
-import { TESTIMONIALS } from "@/constants/sbi-home";
+import { TESTIMONIALS as DEFAULT_TESTIMONIALS, type Testimonial } from "@/constants/sbi-home";
 import { scrollRail } from "@/utils/scrollRail.utils";
 import { carouselKeys, carouselLive, carouselRegion, carouselSlide } from "@/utils/carouselA11y";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -50,7 +50,7 @@ const SLOT_OFFSET = [0, -1, 1];
  * quotes in three slots the two do not stay in phase, and it is `step` that
  * has to survive going backwards.
  */
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ content: TESTIMONIALS = DEFAULT_TESTIMONIALS }: { content?: Testimonial[] }) {
   const [step, setStep] = useState(0);
   const total = TESTIMONIALS.length;
 

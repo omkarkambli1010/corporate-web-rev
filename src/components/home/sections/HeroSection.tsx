@@ -6,7 +6,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import SbButton from "@/components/ui/SbButton";
-import { HERO } from "@/constants/sbi-home";
+import { HERO as DEFAULT_HERO } from "@/constants/sbi-home";
 import {
   normalizeFullNameInput,
   normalizeMobileNumberInput,
@@ -28,7 +28,7 @@ const HERO_FORM_DEFAULTS: DematAccountFormValues = {
 };
 
 /** Hero Section Main — desktop 1:60070, mobile Hero 3 0:33295 + Hero 2 0:39885. */
-export default function HeroSection() {
+export default function HeroSection({ content: HERO = DEFAULT_HERO }: { content?: typeof DEFAULT_HERO }) {
   /* Hero 2 relabels both fields and rewrites both placeholders; the labels
      swap in CSS, but a placeholder is an attribute, so it swaps here. */
   const isMobile = useMediaQuery(MOBILE_QUERY);

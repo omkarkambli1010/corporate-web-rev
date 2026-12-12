@@ -4,20 +4,36 @@ import { useState } from "react";
 import SbButton from "@/components/ui/SbButton";
 import SectionHead from "@/components/ui/SectionHead";
 import SegmentedTabs from "@/components/ui/SegmentedTabs";
-import { INSURANCE, LOANS, OFFERINGS_TABS } from "@/constants/sbi-home";
+import { INSURANCE, LOANS, OFFERINGS_TABS, type Offering } from "@/constants/sbi-home";
 import styles from "./offerings.module.scss";
 
+export interface OfferingsContent {
+  title: string;
+  subtext: string;
+  tabs: { label: string; cards: Offering[] }[];
+}
+
+const DEFAULT_CONTENT: OfferingsContent = {
+  title: "Fund It, Protect It",
+  subtext: "Financial solutions for more than just investing",
+  tabs: [
+    { label: OFFERINGS_TABS[0], cards: LOANS },
+    { label: OFFERINGS_TABS[1], cards: INSURANCE },
+  ],
+};
+
 /** Fund It, Protect It — desktop Other Offerings 1:58404, mobile 0:46494. */
-export default function OfferingsSection() {
-  const [tab, setTab] = useState<string>(OFFERINGS_TABS[0]);
-  const cards = tab === "Insurance" ? INSURANCE : LOANS;
+export default function OfferingsSection({ content = DEFAULT_CONTENT }: { content?: OfferingsContent }) {
+  const tabLabels = content.tabs.map((t) => t.label);
+  const [tab, setTab] = useState<string>(tabLabels[0] ?? "");
+  const cards = (content.tabs.find((t) => t.label === tab) ?? content.tabs[0])?.cards ?? [];
 
   return (
     <section className={styles.section} id="loans-and-insurance">
       <div className={styles.inner}>
         <SectionHead
-          title="Fund It, Protect It"
-          subtext="Financial solutions for more than just investing"
+          title={content.title}
+          subtext={content.subtext}
           href="#offerings"
           hrefLabel="All loans and insurance"
           subtextBreakAfter={5}
@@ -25,7 +41,7 @@ export default function OfferingsSection() {
 
         <div className={styles.tabs}>
           <SegmentedTabs
-            tabs={OFFERINGS_TABS}
+            tabs={tabLabels}
             active={tab}
             onChange={setTab}
             label="Loans or insurance"

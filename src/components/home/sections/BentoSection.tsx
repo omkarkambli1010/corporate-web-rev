@@ -6,7 +6,8 @@ import Link from "next/link";
 import RiveAnimation from "@/components/ui/rive/RiveAnimation";
 import RiveArrowUpRight from "@/components/ui/rive/RiveArrowUpRight";
 import type { RiveSlotKey } from "@/config/rive.config";
-import { BENTO } from "@/constants/sbi-home";
+import Lines from "@/components/ui/Lines";
+import { BENTO as DEFAULT_BENTO } from "@/constants/sbi-home";
 import SectionHead from "@/components/ui/SectionHead";
 import styles from "./bento.module.scss";
 
@@ -113,7 +114,7 @@ function RevealCard({
  * scrolls, 25px of each left showing. The stagger is dropped there because
  * every card triggers on its own arrival, so an offset would only read as lag.
  */
-export default function BentoSection() {
+export default function BentoSection({ content: BENTO = DEFAULT_BENTO }: { content?: typeof DEFAULT_BENTO }) {
   const { marginTrading, nri, support, baskets } = BENTO;
 
   return (
@@ -150,9 +151,7 @@ export default function BentoSection() {
             >
               <div className={styles.cardHead}>
                 <h3 className={styles.cardTitle}>
-                  {marginTrading.title[0]}
-                  <br />
-                  {marginTrading.title[1]}
+                  <Lines lines={marginTrading.title} />
                 </h3>
                 <CardArrow label={marginTrading.title.join(" ")} />
               </div>
@@ -175,11 +174,7 @@ export default function BentoSection() {
             >
               <div className={styles.cardHead}>
                 <h3 className={styles.cardTitle}>
-                  {nri.title[0]}
-                  <br />
-                  {nri.title[1]}
-                  <br />
-                  {nri.title[2]}
+                  <Lines lines={nri.title} />
                 </h3>
                 <CardArrow label={nri.title.join(" ")} />
               </div>
@@ -199,23 +194,17 @@ export default function BentoSection() {
             >
               <div className={styles.cardHead}>
                 <h3 className={styles.cardTitle}>
-                  {support.title[0]}
-                  <br />
-                  {support.title[1]}
-                  <br />
-                  {support.title[2]}
+                  <Lines lines={support.title} />
                 </h3>
                 <CardArrow label={support.title.join(" ")} />
               </div>
 
               <dl className={styles.branches}>
                 {support.stats.map((stat) => (
-                  <div key={stat.value}>
+                  <div key={`${stat.value}-${stat.label.join(" ")}`}>
                     <dd>{stat.value}</dd>
                     <dt>
-                      {stat.label[0]}
-                      <br />
-                      {stat.label[1]}
+                      <Lines lines={stat.label} />
                     </dt>
                   </div>
                 ))}
@@ -233,9 +222,7 @@ export default function BentoSection() {
             >
               <div className={styles.cardHead}>
                 <h3 className={styles.cardTitle}>
-                  {baskets.title[0]}
-                  <br />
-                  {baskets.title[1]}
+                  <Lines lines={baskets.title} />
                 </h3>
                 <CardArrow label={baskets.title.join(" ")} />
               </div>

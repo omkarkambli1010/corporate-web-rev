@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import SbButton from "@/components/ui/SbButton";
 import SectionHead from "@/components/ui/SectionHead";
-import { PURPOSE } from "@/constants/sbi-home";
+import { PURPOSE as DEFAULT_PURPOSE } from "@/constants/sbi-home";
 import useMediaQuery, { MOBILE_QUERY } from "@/utils/useMediaQuery";
 import styles from "./purpose.module.scss";
 
@@ -19,9 +19,9 @@ import styles from "./purpose.module.scss";
  * the open goal with Smart Animate, linear over 300ms; the reveal wrappers
  * below carry that height change.
  */
-export default function PurposeSection() {
+export default function PurposeSection({ content: PURPOSE = DEFAULT_PURPOSE }: { content?: typeof DEFAULT_PURPOSE }) {
   const isMobile = useMediaQuery(MOBILE_QUERY);
-  const [openSlug, setOpenSlug] = useState(PURPOSE.cards[0].slug);
+  const [openSlug, setOpenSlug] = useState(PURPOSE.cards[0]?.slug ?? "");
 
   return (
     <section className={styles.section}>

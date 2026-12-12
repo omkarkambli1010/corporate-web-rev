@@ -1,4 +1,5 @@
 import { inter, poppins } from "@/components/ui/sb-fonts";
+import { getHomeContent } from "@/server/cms/homeContent";
 
 import HeroSection from "./sections/HeroSection";
 import MarketPulse from "./sections/MarketPulse";
@@ -22,23 +23,24 @@ import "./sbi-home.scss";
  * SBI Securities pre-login home page, in the section order of the Figma
  * sources — HomePage - Desktop 1:56197 and HomePage - Mobile 0:33273.
  */
-export default function HomeComponent() {
+export default async function HomeComponent() {
+  const content = await getHomeContent();
   return (
     <div className={`sb-scope sb-home ${poppins.variable} ${inter.variable}`}>
-      <HeroSection />
+      {content.visible.hero && <HeroSection content={content.hero} />}
       <MarketPulse />
-      <BentoSection />
+      {content.visible.bento && <BentoSection content={content.bento} />}
       <IposSection />
-      <OfferingsSection />
-      <PurposeSection />
-      <PlatformSection />
-      <ResearchSection />
-      <NewsSection />
-      <LearnSection />
-      <TestimonialsSection />
+      {content.visible.offerings && <OfferingsSection content={content.offerings} />}
+      {content.visible.purpose && <PurposeSection content={content.purpose} />}
+      {content.visible.platform && <PlatformSection content={content.platform} />}
+      {content.visible.research && <ResearchSection content={content.research} />}
+      {content.visible.news && <NewsSection content={content.news} />}
+      {content.visible.learn && <LearnSection content={content.learn} />}
+      {content.visible.testimonials && <TestimonialsSection content={content.testimonials} />}
       <PricingSection />
-      <FaqSection />
-      <AppPromo />
+      {content.visible.faq && <FaqSection content={content.faq} />}
+      {content.visible["app-promo"] && <AppPromo content={content.promo} />}
       <StickyNudge />
     </div>
   );

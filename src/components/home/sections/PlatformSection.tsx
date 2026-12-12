@@ -4,24 +4,36 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import SegmentedTabs from "@/components/ui/SegmentedTabs";
 import {
-  PLATFORM,
-  PLATFORM_PANEL_TRANSITION,
-  PLATFORM_TABS,
+  PLATFORM as DEFAULT_PLATFORM,
+  PLATFORM_PANEL_TRANSITION as DEFAULT_TRANSITION,
+  PLATFORM_TABS as DEFAULT_TABS,
 } from "@/constants/sbi-home";
 import SectionHead from "@/components/ui/SectionHead";
 import styles from "./platform.module.scss";
 
+export interface PlatformContent {
+  platform: typeof DEFAULT_PLATFORM;
+  tabs: readonly string[];
+  transition: Record<string, { durationMs: number; easing: string }>;
+}
+
+const DEFAULT_CONTENT: PlatformContent = {
+  platform: DEFAULT_PLATFORM,
+  tabs: DEFAULT_TABS,
+  transition: DEFAULT_TRANSITION,
+};
+
 /** Next-gen Investment Platform — desktop 1:59598, mobile 0:55678. */
-export default function PlatformSection() {
-  const [tab, setTab] = useState<string>(PLATFORM_TABS[0]);
+export default function PlatformSection({ content = DEFAULT_CONTENT }: { content?: PlatformContent }) {
+  const { platform: PLATFORM, tabs: PLATFORM_TABS, transition: PLATFORM_PANEL_TRANSITION } = content;
+  const [tab, setTab] = useState<string>(PLATFORM_TABS[0] ?? "");
   const [step, setStep] = useState(0);
 
-  const steps = PLATFORM.steps[tab] ?? PLATFORM.steps[PLATFORM_TABS[0]];
-  const panels = PLATFORM.panels[tab] ?? PLATFORM.panels[PLATFORM_TABS[0]];
-  const panel = panels[step] ?? panels[0];
-  const fade =
-    PLATFORM_PANEL_TRANSITION[tab] ??
-    PLATFORM_PANEL_TRANSITION[PLATFORM_TABS[0]];
+  const steps = PLATFORM.steps[tab] ?? PLATFORM.steps[PLATFORM_TABS[0]] ?? [];
+  const panels = PLATFORM.panels[tab] ?? PLATFORM.panels[PLATFORM_TABS[0]] ?? [];
+  const panel = panels[step] ?? panels[0] ?? "";
+  const fade = PLATFORM_PANEL_TRANSITION[tab] ??
+    PLATFORM_PANEL_TRANSITION[PLATFORM_TABS[0]] ?? DEFAULT_TRANSITION["Mobile Application"];
 
   /**
    * Smart Animate between two panels that share no matching layers is a
