@@ -27,6 +27,15 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  /* CMS calls are made by the server, so they never show in the browser's
+     Network tab. This prints them in the `npm run dev` terminal instead. */
+  logging: { fetches: { fullUrl: true } },
+  /* Images uploaded in the CMS are stored by the CMS app, and its payload links
+     them as /uploads/... on this site. Server-only setting; unset = no rewrite. */
+  async rewrites() {
+    const origin = process.env.CMS_MEDIA_ORIGIN?.trim().replace(/\/+$/, "");
+    return origin ? [{ source: "/uploads/:path*", destination: `${origin}/uploads/:path*` }] : [];
+  },
   async headers() {
     return [
       {

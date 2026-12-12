@@ -83,10 +83,10 @@ function toSection(raw: Json): SectionView {
 }
 
 /**
- * The page's payload, or null when the CMS is not configured or cannot be
- * reached. Callers treat null as "render the built-in content".
+ * The `data` of one public CMS document, or null when the CMS is not configured
+ * or cannot be reached. `label` names it in logs and in the cache tag.
  */
-export async function getPageView(slug: string): Promise<PageView | null> {
+export async function fetchCms(path: string, label: string): Promise<Json | null> {
   const url = process.env.HOME_CMS_URL?.trim();
   const bearer = process.env.HOME_CMS_TOKEN?.trim();
 
@@ -95,41 +95,50 @@ export async function getPageView(slug: string): Promise<PageView | null> {
   if (!url || !bearer) return null;
 
   try {
-    const response = await fetch(`${url}/api/public/pages/${slug}`, {
+    const response = await fetch(`${url}${path}`, {
       headers: { authorization: `Bearer ${bearer}`, accept: "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       /* Not `no-store`: that would opt every route out of static rendering, and
          at build time the fetch would fail and bake the fallback in. Revalidate
          on a window instead; development uses 0 so an edit shows on refresh. */
-      next: { revalidate: process.env.NODE_ENV === "development" ? 0 : 60, tags: [`cms:${slug}`] },
+      next: { revalidate: process.env.NODE_ENV === "development" ? 0 : 60, tags: [`cms:${label}`] },
     });
 
     if (!response.ok) {
-      console.error(`[cms] ${slug} payload returned ${response.status}; using built-in content`);
+      console.error(`[cms] ${label} payload returned ${response.status}; using built-in content`);
       return null;
     }
 
     const body: unknown = await response.json();
-    const data = isRecord(body) && isRecord(body.data) ? body.data : null;
-    const sections = data && Array.isArray(data.sections) ? data.sections.filter(isRecord) : null;
-
-    if (!data || !sections) {
-      console.error(`[cms] ${slug} payload had no sections array; using built-in content`);
-      return null;
-    }
-
-    const byKey = new Map(sections.map((s) => [String(s.key), s]));
-
-    return {
-      section: (key) => {
-        const raw = byKey.get(key);
-        return raw ? toSection(raw) : null;
-      },
-      seo: isRecord(data.seo) ? data.seo : null,
-    };
+    return isRecord(body) && isRecord(body.data) ? body.data : null;
   } catch (error) {
     /* Timeout, DNS, connection refused, bad JSON. The page still renders. */
-    console.error(`[cms] ${slug} payload unavailable:`, (error as Error).message);
+    console.error(`[cms] ${label} payload unavailable:`, (error as Error).message);
     return null;
   }
+}
+
+/**
+ * The page's payload, or null when there is none to use. Callers treat null as
+ * "render the built-in content".
+ */
+export async function getPageView(slug: string): Promise<PageView | null> {
+  const data = await fetchCms(`/api/public/pages/${slug}`, slug);
+  if (!data) return null;
+
+  const sections = Array.isArray(data.sections) ? data.sections.filter(isRecord) : null;
+  if (!sections) {
+    console.error(`[cms] ${slug} payload had no sections array; using built-in content`);
+    return null;
+  }
+
+  const byKey = new Map(sections.map((s) => [String(s.key), s]));
+
+  return {
+    section: (key) => {
+      const raw = byKey.get(key);
+      return raw ? toSection(raw) : null;
+    },
+    seo: isRecord(data.seo) ? data.seo : null,
+  };
 }

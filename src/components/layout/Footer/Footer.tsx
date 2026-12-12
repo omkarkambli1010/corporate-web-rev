@@ -1,14 +1,8 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Inter, Poppins } from "next/font/google";
 
-import {
-  BRAND,
-  FOOTER_LEGAL,
-  FOOTER_PRIMARY,
-  FOOTER_SECONDARY,
-  STOCK_INDEX_LETTERS,
-  STOCK_LINKS,
-} from "@/constants/sbi-home";
+import type { FooterContent } from "@/types/pages";
 import FooterLinkGroup from "./FooterLinkGroup";
 import styles from "./Footer.module.scss";
 
@@ -31,74 +25,76 @@ const poppins = Poppins({
   variable: "--footer-font-poppins",
 });
 
-const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/", icon: "/figma/footer/social-1.svg" },
-  { label: "X", href: "https://x.com/", icon: "/figma/footer/social-2.svg" },
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "/figma/footer/social-3.svg" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "/figma/footer/social-4.svg" },
-  { label: "YouTube", href: "https://www.youtube.com/", icon: "/figma/footer/social-5.svg" },
-];
-
 /** Footer — Figma `Footer` 0:64968, Pre-Login Home Page Sprint 2. */
-export default function Footer() {
+export default function Footer({ content }: Readonly<{ content: FooterContent }>) {
   return (
     <footer className={`${styles.siteFooter} ${inter.variable} ${poppins.variable}`}>
       <div className={styles.inner}>
         <div className={styles.band}>
           <div className={styles.top}>
             <div className={styles.contact}>
-            <Link href="/" className={styles.logo} aria-label={`${BRAND.name} home`}>
+            <Link href="/" className={styles.logo} aria-label={`${content.brandName} home`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/figma/footer/logo-a.svg" alt={BRAND.name} />
+              <img src={content.logo} alt={content.brandName} />
             </Link>
 
-            <address className={styles.address}>{BRAND.address}</address>
+            <address className={styles.address}>{content.address}</address>
 
             <p className={styles.contactLine}>
               <span className={styles.contactLabel}>Call:</span>
-              <a href={`tel:${BRAND.phone.split("/")[0].replace(/\s/g, "")}`}>{BRAND.phone}</a>
+              <a href={`tel:${content.phone.split("/")[0].replace(/\s/g, "")}`}>{content.phone}</a>
             </p>
 
             <p className={styles.contactLine}>
               <span className={styles.contactLabel}>E-mail:</span>
-              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+              <a href={`mailto:${content.email}`}>{content.email}</a>
             </p>
 
             <div className={styles.social}>
-              <span className={styles.contactLabel}>Connect with us</span>
+              <span className={styles.contactLabel}>{content.connectLabel}</span>
               <ul className={styles.socialList}>
-                {SOCIALS.map((s) => (
-                  <li key={s.label}>
+                {content.socials.map((s, i) => (
+                  <li key={`${i}-${s.label}`}>
                     <a
                       href={s.href}
                       className={styles.socialLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={s.newTab ? "_blank" : undefined}
+                      rel={s.newTab ? "noopener noreferrer" : undefined}
                       aria-label={s.label}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.icon} alt="" width={24} height={24} />
+                      {/* An entry added without an icon shows its name instead. */}
+                      {s.icon ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={s.icon} alt="" width={24} height={24} />
+                      ) : (
+                        s.label
+                      )}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <Link href="/support" prefetch={false} className={styles.support}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/figma/footer/headset.svg" alt="" width={16} height={16} />
-              Help &amp; Support
-            </Link>
+            {content.utility.map((item, i) => (
+              <Link
+                key={`${i}-${item.label}`}
+                href={item.href}
+                /* No /support page yet: prefetching it logs a 404. */
+                prefetch={false}
+                className={styles.support}
+                target={item.newTab ? "_blank" : undefined}
+                rel={item.newTab ? "noopener noreferrer" : undefined}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/figma/footer/headset.svg" alt="" width={16} height={16} />
+                {item.label}
+              </Link>
+            ))}
           </div>
 
             <div className={styles.primaryGroups}>
-              {FOOTER_PRIMARY.map((group) => (
-                <FooterLinkGroup
-                  key={group.title}
-                  group={group}
-
-                  defaultOpen
-                />
+              {content.primary.map((group, i) => (
+                <FooterLinkGroup key={`${i}-${group.title}`} group={group} defaultOpen />
               ))}
             </div>
           </div>
@@ -108,10 +104,10 @@ export default function Footer() {
 
         <div className={styles.band}>
           <div className={styles.columns}>
-            {FOOTER_SECONDARY.map((column, i) => (
-              <div className={styles.column} key={column[0]?.title ?? i}>
-                {column.map((group) => (
-                  <FooterLinkGroup key={group.title} group={group} />
+            {content.columns.map((column, i) => (
+              <div className={styles.column} key={i}>
+                {column.map((group, j) => (
+                  <FooterLinkGroup key={`${j}-${group.title}`} group={group} />
                 ))}
               </div>
             ))}
@@ -122,16 +118,16 @@ export default function Footer() {
 
         <div className={styles.band}>
           <div className={styles.stocks}>
-            <h2 className={styles.stocksHeading}>Stocks</h2>
+            <h2 className={styles.stocksHeading}>{content.stocksHeading}</h2>
           <ul className={styles.letters}>
-            {STOCK_INDEX_LETTERS.map((letter) => (
-              <li key={letter}>
+            {content.letters.map((letter, i) => (
+              <li key={`${i}-${letter.label}`}>
                 <Link
-                  href={`/stocks/${letter.toLowerCase()}`}
+                  href={letter.href}
                   className={styles.letter}
-                  aria-label={`Stocks starting with ${letter}`}
+                  aria-label={`Stocks starting with ${letter.label}`}
                 >
-                  {letter}
+                  {letter.label}
                 </Link>
               </li>
             ))}
@@ -139,10 +135,10 @@ export default function Footer() {
         </div>
 
         <ul className={styles.chips}>
-          {STOCK_LINKS.map((label, i) => (
-            <li key={`${label}-${i}`}>
-              <Link href="/stocks" className={styles.chip} title={label}>
-                {label}
+          {content.stockLinks.map((item, i) => (
+            <li key={`${i}-${item.label}`}>
+              <Link href={item.href} className={styles.chip} title={item.label}>
+                {item.label}
               </Link>
             </li>
           ))}
@@ -150,14 +146,16 @@ export default function Footer() {
 
         <div className={styles.legal}>
           <p className={styles.legalTight}>
-            {FOOTER_LEGAL.registration[0]}
-            <br />
-            {FOOTER_LEGAL.registration[1]}
+            {content.legal.registration.map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
           </p>
-          <p>{FOOTER_LEGAL.trading}</p>
-          <p>{FOOTER_LEGAL.authorization}</p>
-          <p>{FOOTER_LEGAL.warning}</p>
-          <p>{FOOTER_LEGAL.copyright}</p>
+          {content.legal.paragraphs.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
           </div>
         </div>
       </div>

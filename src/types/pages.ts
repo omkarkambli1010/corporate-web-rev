@@ -251,3 +251,41 @@ export interface SectorContent {
   };
   shared: SharedContent;
 }
+
+/* --- site chrome: header and footer -------------------------------------- */
+
+export interface SiteLink {
+  label: string;
+  href: string;
+  newTab?: boolean;
+}
+
+/** A footer heading and the links under it. */
+export interface FooterGroup {
+  title: string;
+  links: SiteLink[];
+}
+
+export interface HeaderContent {
+  brandName: string;
+  logo: string;
+  searchPlaceholder: string;
+  nav: SiteLink[];
+}
+
+export interface FooterContent {
+  brandName: string;
+  logo: string;
+  address: string;
+  phone: string;
+  email: string;
+  connectLabel: string;
+  socials: (SiteLink & { icon: string })[];
+  utility: SiteLink[];
+  primary: FooterGroup[];
+  columns: FooterGroup[][];
+  stocksHeading: string;
+  letters: SiteLink[];
+  stockLinks: SiteLink[];
+  legal: { registration: string[]; paragraphs: string[] };
+}

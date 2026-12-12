@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Inter } from "next/font/google";
 
 import SearchModal from "@/components/search/SearchModal";
-import { SEARCH_PLACEHOLDER, TOP_NAV } from "@/constants/sbi-home";
+import type { HeaderContent } from "@/types/pages";
 import styles from "./Header.module.scss";
 
 /* The header renders on every marketing route, while the Inter that
@@ -21,7 +21,7 @@ const inter = Inter({
 });
 
 /** Top Nav — Figma `Top Nav` 0:64969, Pre-Login Home Page Sprint 2. */
-export default function Header() {
+export default function Header({ content }: Readonly<{ content: HeaderContent }>) {
   const [menuOpen, setMenuOpen] = useState(false);
   /* Search opens as a modal (desktop/tablet) or a full screen (360) — the
      field in the bar, the glyph below 1440, and ⌘K / Ctrl+K all open it. */
@@ -56,9 +56,9 @@ export default function Header() {
         {/* SSL-logo — a 182x48 box holding the wordmark and, set against its
             top-right corner, the registered mark, exactly as the frame nests
             the two exports. */}
-        <Link href="/" className={styles.logo} aria-label="SBI Securities home">
+        <Link href="/" className={styles.logo} aria-label={`${content.brandName} home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.logoMain} src="/figma/header/logo-main.svg" alt="SBI Securities" />
+          <img className={styles.logoMain} src={content.logo} alt={content.brandName} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.logoMark} src="/figma/header/logo-mark.svg" alt="" aria-hidden="true" />
         </Link>
@@ -87,9 +87,15 @@ export default function Header() {
           aria-label="Primary navigation"
         >
           <ul className={styles.navList}>
-            {TOP_NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.navLink} onClick={() => setMenuOpen(false)}>
+            {content.nav.map((item, i) => (
+              <li key={`${i}-${item.label}`}>
+                <Link
+                  href={item.href}
+                  className={styles.navLink}
+                  target={item.newTab ? "_blank" : undefined}
+                  rel={item.newTab ? "noopener noreferrer" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {item.label}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -143,7 +149,7 @@ export default function Header() {
             </span>
           </button>
 
-          <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} placeholder={SEARCH_PLACEHOLDER} />
+          <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} placeholder={content.searchPlaceholder} />
 
           <Link
             href="/support"
