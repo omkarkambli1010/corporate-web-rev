@@ -30,11 +30,14 @@ const nextConfig: NextConfig = {
   /* CMS calls are made by the server, so they never show in the browser's
      Network tab. This prints them in the `npm run dev` terminal instead. */
   logging: { fetches: { fullUrl: true } },
-  /* Images uploaded in the CMS are stored by the CMS app, and its payload links
-     them as /uploads/... on this site. Server-only setting; unset = no rewrite. */
   async rewrites() {
+    /* XML files uploaded in the CMS are served from the site root. /sitemap.xml
+       has its own route, which is matched first. */
+    const seoFiles = { source: "/:name([a-z0-9][a-z0-9._-]*\\.xml)", destination: "/api/seo-files/:name" };
+    /* Images uploaded in the CMS are stored by the CMS app, and its payload links
+       them as /uploads/... on this site. Server-only setting; unset = no rewrite. */
     const origin = process.env.CMS_MEDIA_ORIGIN?.trim().replace(/\/+$/, "");
-    return origin ? [{ source: "/uploads/:path*", destination: `${origin}/uploads/:path*` }] : [];
+    return origin ? [seoFiles, { source: "/uploads/:path*", destination: `${origin}/uploads/:path*` }] : [seoFiles];
   },
   async headers() {
     return [
