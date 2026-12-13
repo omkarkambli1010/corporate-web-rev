@@ -75,10 +75,18 @@ const lines = (value: unknown, fallback: readonly string[]): string[] => {
   return out.length > 0 ? out : [...fallback];
 };
 
+/* Artwork this site has since replaced. CMS data seeded before the change
+   still names the old files, which would otherwise show as broken images. */
+const REPLACED_ART: Record<string, string> = {
+  "/figma/offerings/life-insurance.png": "/figma/offerings/life-insurance.svg",
+  "/figma/offerings/health-insurance.png": "/figma/offerings/health-insurance.svg",
+  "/figma/offerings/term-insurance.png": "/figma/offerings/term-insurance.svg",
+};
+
 /** An image path on this site. Anything else keeps the built-in picture. */
 const localImage = (media: unknown, fallback: string): string => {
   const url = isRecord(media) && typeof media.url === "string" ? media.url.trim() : "";
-  return url.startsWith("/") && !url.startsWith("//") ? url : fallback;
+  return url.startsWith("/") && !url.startsWith("//") ? (REPLACED_ART[url] ?? url) : fallback;
 };
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
