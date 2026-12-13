@@ -708,3 +708,28 @@ Future CMS-driven Blog/Product SSR requires a server-side service or Next.js BFF
 
 The Marcom Figma is available. For protected company files, use exported desktop/mobile frames at original size, separate SVG/image assets, original frame widths, font details, variants and interaction notes. Implement one section at a time with responsive SCSS, semantic HTML, Server Components by default, Client Components only when required, and WCAG 2.2 AA validation.
 
+## UAT and production deployment
+
+| | UAT | Production |
+| --- | --- | --- |
+| Settings file (copy from `<file>.example`) | `.env.uat` | `.env.production` |
+| Build | `npm run build:uat` | `npm run build:prod` |
+| Start locally | `npm run start:uat` | `npm run start:prod` |
+
+Each command takes values only from its own file (or the shell, if the file is
+absent). Both builds write the same place, so the last one built is what is
+there:
+
+```
+.next/standalone/
+  server.js        run with: node server.js
+  package.json
+  node_modules/    only what the server needs
+  .next/           compiled app and static assets
+  public/
+  .env             copy of the settings file, including any secrets
+  DEPLOY_ENV       "uat" or "production"
+```
+
+Copy that folder to the server and run `node server.js`. Set `PORT` and
+`HOSTNAME` to change where it listens.

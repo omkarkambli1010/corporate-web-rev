@@ -112,6 +112,19 @@ function validateRemoteEnvironment(errors) {
     }
 }
 
+/* The command says which environment it is building, so a file copied from the
+   other one is caught. */
+function validateExpectedEnvironment(errors) {
+    const expected = process.argv[2];
+    const actual = process.env.NEXT_PUBLIC_APP_ENV;
+
+    if (expected && actual !== expected) {
+        errors.push(
+            `NEXT_PUBLIC_APP_ENV must be "${expected}" here, not "${actual ?? ""}".`
+        );
+    }
+}
+
 function validateProductionUrls(errors) {
     const appEnvironment =
         process.env.NEXT_PUBLIC_APP_ENV;
@@ -123,6 +136,8 @@ function validateProductionUrls(errors) {
     const productionVariables = [
         "NEXT_PUBLIC_SITE_URL",
         "NEXT_PUBLIC_API_BASE_URL",
+        "NEXT_PUBLIC_CMS_BASE_URL",
+        "NEXT_PUBLIC_REDIRECTION_URL",
         "NEXT_PUBLIC_DEMAT_REDIRECT_URL",
     ];
 
@@ -169,6 +184,7 @@ function validateEnvironment() {
     }
 
     validateEnvironmentName(errors);
+    validateExpectedEnvironment(errors);
 
     if (errors.length === 0) {
         validateRemoteEnvironment(errors);
@@ -189,6 +205,15 @@ function validateEnvironment() {
         );
 
         process.exit(1);
+    }
+
+    /* Not fatal: the site runs without the CMS, on its built-in content. */
+    if (process.argv[2]) {
+        for (const name of ["HOME_CMS_URL", "HOME_CMS_TOKEN", "CMS_MEDIA_ORIGIN"]) {
+            if (!process.env[name]?.trim()) {
+                console.warn(`Warning: ${name} is not set.`);
+            }
+        }
     }
 
     console.log(

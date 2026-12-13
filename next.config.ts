@@ -27,6 +27,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  /* `.next/standalone` is the deployment package (scripts/assemble-standalone.mjs).
+     The root is pinned so server.js always lands at the top of it. */
+  output: "standalone",
+  outputFileTracingRoot: process.cwd(),
   /* CMS calls are made by the server, so they never show in the browser's
      Network tab. This prints them in the `npm run dev` terminal instead. */
   logging: { fetches: { fullUrl: true } },
