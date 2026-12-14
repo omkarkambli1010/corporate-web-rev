@@ -25,7 +25,7 @@ import type { OfferingsContent } from "@/components/home/sections/OfferingsSecti
 import type { PlatformContent } from "@/components/home/sections/PlatformSection";
 
 import { getPageView, isRecord, link, num, rows, str, type Json, type PageView } from "./pageContent";
-import { toFaq, toPromo } from "./sharedContent";
+import { toFaq, toPromo, isPromoVisible } from "./sharedContent";
 
 /**
  * The home page's content, read from the CMS on the server. One mapper per
@@ -358,6 +358,12 @@ export async function getHomeContent(): Promise<HomeContent> {
     testimonials: toTestimonials(sectionOf(view, "testimonials")),
     faq: toFaq(view),
     promo: toPromo(view),
-    visible: Object.fromEntries(MANAGED.map((key) => [key, !view || view.section(key) !== null])) as HomeContent["visible"],
+    /* app-promo is special: the section itself always exists on the page, but
+       the card should disappear (not fall back to placeholder copy) once its
+       one banner is hidden or out of its schedule window. Every other
+       MANAGED section still means "does the CMS have this section at all". */
+    visible: Object.fromEntries(
+      MANAGED.map((key) => (key === "app-promo" ? [key, isPromoVisible(view)] : [key, !view || view.section(key) !== null])),
+    ) as HomeContent["visible"],
   };
 }

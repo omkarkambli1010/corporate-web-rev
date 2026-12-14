@@ -3,7 +3,7 @@ import { RESEARCH, RESEARCH_TABS } from "@/constants/sbi-home";
 import type { Crumb, ResearchContent, SectorContent, SectorRow, SectorStory, SeoContent } from "@/types/pages";
 
 import { getPageView, image, link, num, str, strs, type Json } from "./pageContent";
-import { toCrumbs, toFaq, toNudge, toPromo, toSeo } from "./sharedContent";
+import { toCrumbs, toFaq, toNudge, toPromo, toSeo, isPromoVisible } from "./sharedContent";
 
 /**
  * Sector Snapshot — /sector. CMS slug "sector"; the field names read here are
@@ -110,7 +110,7 @@ export const DEFAULT_SECTOR: SectorContent = {
       image: `/figma/sector/news/${s.image}.png`,
     })),
   },
-  shared: { faq: toFaq(null), promo: toPromo(null), nudge: toNudge(null) },
+  shared: { faq: toFaq(null), promo: toPromo(null), promoVisible: isPromoVisible(null), nudge: toNudge(null) },
 };
 
 /** A row's label for a keyed collection (tabs, exchange filters). */
@@ -211,6 +211,6 @@ export async function getSectorContent(): Promise<SectorContent> {
       allHref: link(news?.block.all_href, D.news.allHref),
       stories: stories.length > 0 ? stories : D.news.stories,
     },
-    shared: { faq: toFaq(view), promo: toPromo(view), nudge: toNudge(view) },
+    shared: { faq: toFaq(view), promo: toPromo(view), promoVisible: isPromoVisible(view), nudge: toNudge(view) },
   };
 }

@@ -51,6 +51,8 @@ export interface NudgeContent {
 export interface SharedContent {
   faq: FaqContent;
   promo: PromoContent;
+  /** Whether the app-promo card should render at all (false once its one banner is hidden or out of schedule). */
+  promoVisible: boolean;
   nudge: NudgeContent;
 }
 

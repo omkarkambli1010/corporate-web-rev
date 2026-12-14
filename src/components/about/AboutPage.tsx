@@ -22,7 +22,7 @@ export default function AboutPage({ content }: { content: AboutContent }) {
       <CsrSection csr={content.csr} />
       <LifeAtSsl life={content.life} />
       <FaqSection content={content.shared.faq} />
-      <AppPromo content={content.shared.promo} />
+      {content.shared.promoVisible && <AppPromo content={content.shared.promo} />}
       <StickyNudge content={content.shared.nudge} />
     </SbScope>
   );

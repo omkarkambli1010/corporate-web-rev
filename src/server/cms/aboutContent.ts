@@ -22,7 +22,7 @@ import type {
 } from "@/types/pages";
 
 import { getPageView, image, link, num, str, type Json } from "./pageContent";
-import { toCrumbs, toFaq, toNudge, toPromo, toSeo } from "./sharedContent";
+import { toCrumbs, toFaq, toNudge, toPromo, toSeo, isPromoVisible } from "./sharedContent";
 
 /**
  * About us — /about. The CMS slug is "about"; its sections are described in
@@ -109,6 +109,7 @@ export const DEFAULT_ABOUT: AboutContent = {
   shared: {
     faq: toFaq(null),
     promo: toPromo(null),
+    promoVisible: isPromoVisible(null),
     nudge: toNudge(null),
   },
 };
@@ -287,7 +288,7 @@ export async function getAboutContent(): Promise<AboutContent> {
       slides,
       photos: [...new Set(slides.flatMap((s) => [s.front.photo, s.left.photo, s.right.photo]))],
     },
-    shared: { faq: toFaq(view), promo: toPromo(view), nudge: toNudge(view) },
+    shared: { faq: toFaq(view), promo: toPromo(view), promoVisible: isPromoVisible(view), nudge: toNudge(view) },
   };
 }
 

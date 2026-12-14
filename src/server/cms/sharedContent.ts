@@ -84,6 +84,18 @@ export function toPromo(view: PageView | null): PromoContent {
   };
 }
 
+/**
+ * Whether the app-promo card should render at all. The section itself is
+ * always on the page, but the card should disappear once its one banner is
+ * hidden or outside its schedule window — not fall back to placeholder copy,
+ * which would look unchanged to an editor who just hid it. The CMS being
+ * unreachable (`view` null) still shows the built-in card, matching every
+ * other fold's unreachable-CMS behaviour.
+ */
+export function isPromoVisible(view: PageView | null): boolean {
+  return !view || isRecord(view.section("app-promo")?.raw.banner);
+}
+
 export function toNudge(view: PageView | null): NudgeContent {
   const nudge = view?.section("sticky-nudge")?.raw.nudge;
   if (!isRecord(nudge)) return DEFAULT_NUDGE;

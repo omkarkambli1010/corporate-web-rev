@@ -15,7 +15,7 @@ export default function SectorPage({ content }: { content: SectorContent }) {
       <MarketNews news={content.news} />
       <ResearchSection content={content.research} />
       <FaqSection content={content.shared.faq} />
-      <AppPromo content={content.shared.promo} />
+      {content.shared.promoVisible && <AppPromo content={content.shared.promo} />}
       <StickyNudge content={content.shared.nudge} />
     </SbScope>
   );

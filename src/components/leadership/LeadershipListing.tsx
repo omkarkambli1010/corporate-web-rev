@@ -57,7 +57,7 @@ export default function LeadershipListing({ content }: { content: LeadershipCont
         </div>
       </section>
 
-      <AppPromo content={content.shared.promo} />
+      {content.shared.promoVisible && <AppPromo content={content.shared.promo} />}
       <StickyNudge content={content.shared.nudge} />
     </SbScope>
   );

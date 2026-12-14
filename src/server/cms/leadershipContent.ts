@@ -2,7 +2,7 @@ import { LEADERS, LEADERSHIP_TABS, detailPhoto } from "@/constants/sbi-leadershi
 import type { Crumb, LeaderContent, LeadershipContent, SeoContent } from "@/types/pages";
 
 import { getPageView, image, str, strs } from "./pageContent";
-import { toCrumbs, toNudge, toPromo, toSeo } from "./sharedContent";
+import { toCrumbs, toNudge, toPromo, toSeo, isPromoVisible } from "./sharedContent";
 
 /**
  * Leadership — /leadership and /leadership/[slug]. CMS slug "leadership"; the
@@ -41,7 +41,7 @@ export const DEFAULT_LEADERSHIP: LeadershipContent = {
     bio: l.bio ? [...l.bio] : [],
     groups: l.groups.map((g) => GROUP_KEY[g]),
   })),
-  shared: { promo: toPromo(null), nudge: toNudge(null) },
+  shared: { promo: toPromo(null), promoVisible: isPromoVisible(null), nudge: toNudge(null) },
 };
 
 export async function getLeadershipContent(): Promise<LeadershipContent> {
@@ -81,6 +81,6 @@ export async function getLeadershipContent(): Promise<LeadershipContent> {
     tabsLabel: str(view.section("leadership-tabs")?.block.tabs_label, D.tabsLabel),
     tabs,
     leaders: leaders.length > 0 ? leaders : D.leaders,
-    shared: { promo: toPromo(view), nudge: toNudge(view) },
+    shared: { promo: toPromo(view), promoVisible: isPromoVisible(view), nudge: toNudge(view) },
   };
 }
