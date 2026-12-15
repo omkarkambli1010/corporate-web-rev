@@ -1,6 +1,7 @@
 import Breadcrumbs, { type BreadcrumbItem } from "@/components/ui/Breadcrumbs";
 import SbScope from "@/components/ui/SbScope";
-import type { LeaderContent } from "@/types/pages";
+import AppPromo from "@/components/home/sections/AppPromo";
+import type { LeaderContent, LeadershipContent } from "@/types/pages";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { renderParagraphs } from "@/utils/richInline";
 import styles from "./leadership.module.scss";
@@ -9,9 +10,12 @@ import styles from "./leadership.module.scss";
 export default function LeaderDetail({
   leader,
   breadcrumbs,
+  promo,
 }: {
   leader: LeaderContent;
   breadcrumbs: readonly BreadcrumbItem[];
+  /** The page's app-promo card, managed in the CMS under Leadership > App Download Promo. */
+  promo: LeadershipContent["shared"];
 }) {
   return (
     <SbScope>
@@ -52,6 +56,8 @@ export default function LeaderDetail({
           </div>
         </div>
       </section>
+
+      {promo.promoVisible && <AppPromo content={promo.promo} />}
     </SbScope>
   );
 }

@@ -26,5 +26,5 @@ export default async function LeaderPage({ params }: Props) {
 
   /* The trail ends with the leader's own name, which is data, not a CMS crumb. */
   const breadcrumbs = [...content.detailBreadcrumbs, { label: leader.name }];
-  return <LeaderDetail leader={leader} breadcrumbs={breadcrumbs} />;
+  return <LeaderDetail leader={leader} breadcrumbs={breadcrumbs} promo={content.shared} />;
 }
