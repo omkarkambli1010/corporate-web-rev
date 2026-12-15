@@ -1,6 +1,7 @@
 import Breadcrumbs, { type BreadcrumbItem } from "@/components/ui/Breadcrumbs";
 import SbScope from "@/components/ui/SbScope";
 import AppPromo from "@/components/home/sections/AppPromo";
+import StickyNudge from "@/components/home/sections/StickyNudge";
 import type { LeaderContent, LeadershipContent } from "@/types/pages";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { renderParagraphs } from "@/utils/richInline";
@@ -58,6 +59,7 @@ export default function LeaderDetail({
       </section>
 
       {promo.promoVisible && <AppPromo content={promo.promo} />}
+      <StickyNudge content={promo.nudge} />
     </SbScope>
   );
 }
