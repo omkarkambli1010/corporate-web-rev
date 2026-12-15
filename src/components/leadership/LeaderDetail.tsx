@@ -2,6 +2,7 @@ import Breadcrumbs, { type BreadcrumbItem } from "@/components/ui/Breadcrumbs";
 import SbScope from "@/components/ui/SbScope";
 import type { LeaderContent } from "@/types/pages";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { renderParagraphs } from "@/utils/richInline";
 import styles from "./leadership.module.scss";
 
 /** Leader detail — desktop 4:127648, tablet 2:73906 (Leader-Tablet), mobile 1:76177. */
@@ -47,9 +48,7 @@ export default function LeaderDetail({
           </div>
 
           <div className={styles.bio}>
-            {leader.bio.map((paragraph) => <p key={paragraph.slice(0, 32)} className={styles.para}>
-                {paragraph}
-              </p>)}
+            {renderParagraphs(leader.bio, styles.para)}
           </div>
         </div>
       </section>

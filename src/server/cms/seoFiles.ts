@@ -23,7 +23,7 @@ export async function getSeoFile(name: string): Promise<SeoFile> {
   if (!url || !bearer) return { status: "missing" };
 
   try {
-    const response = await fetch(`${url}/api/public/seo-files/${encodeURIComponent(name)}`, {
+    const response = await fetch(`${url}/api/v1/public/get-seo-file/${encodeURIComponent(name)}`, {
       headers: { authorization: `Bearer ${bearer}`, accept: "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       /* Next's data cache refuses items over 2 MB, and an upload should show at once. */

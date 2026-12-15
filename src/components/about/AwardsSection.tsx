@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Pager from "@/components/ui/Pager";
 import SectionHead from "@/components/ui/SectionHead";
 import type { AboutContent } from "@/types/pages";
@@ -45,6 +46,15 @@ export default function AwardsSection({ awards }: { awards: AboutContent["awards
             const crop = award.crop ?? null;
             return (
               <li key={award.title} className={styles.card} {...carouselSlide(i, AWARDS.length)}>
+                {award.href ? (
+                  /* The whole card is the target. A stretched link rather than a
+                     wrapper keeps the card's absolute layout untouched. */
+                  /^https?:\/\//.test(award.href) ? (
+                    <a className={styles.cardLink} href={award.href} target="_blank" rel="noopener noreferrer" aria-label={award.title} />
+                  ) : (
+                    <Link className={styles.cardLink} href={award.href} aria-label={award.title} />
+                  )
+                ) : null}
                 <div className={styles.copy} style={{ top: `calc(50% - ${award.offset}px)` }}>
                   <span className={styles.logo} style={{ width: award.logoSize[0], height: award.logoSize[1] }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}

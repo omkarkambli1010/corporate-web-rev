@@ -1,4 +1,5 @@
 import { appConfig } from "@/config/app.config";
+import { getAboutContent } from "@/server/cms/aboutContent";
 import { getLeadershipContent } from "@/server/cms/leadershipContent";
 import { fetchCms, isRecord, rows } from "@/server/cms/pageContent";
 
@@ -30,7 +31,11 @@ const PAGES: readonly Entry[] = [
 ];
 
 async function entries(): Promise<Entry[]> {
-  const [cms, leadership] = await Promise.all([fetchCms("/api/public/sitemap", "sitemap"), getLeadershipContent()]);
+  const [cms, leadership, about] = await Promise.all([
+    fetchCms("/api/v1/public/get-sitemap", "sitemap"),
+    getLeadershipContent(),
+    getAboutContent(),
+  ]);
 
   const list = new Map(PAGES.map((entry) => [entry.path, entry]));
 
@@ -45,6 +50,17 @@ async function entries(): Promise<Entry[]> {
 
   for (const leader of leadership.leaders) {
     const path = `/leadership/${leader.slug}`;
+    list.set(path, { path, changeFrequency: "monthly", priority: 0.4 });
+  }
+
+  for (const award of about.awards.items) {
+    if (!award.slug) continue;
+    const path = `/about/awards/${award.slug}`;
+    list.set(path, { path, changeFrequency: "monthly", priority: 0.4 });
+  }
+
+  for (const activity of about.csr.items) {
+    const path = `/about/csr/${activity.key}`;
     list.set(path, { path, changeFrequency: "monthly", priority: 0.4 });
   }
 

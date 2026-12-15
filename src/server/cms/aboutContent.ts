@@ -21,7 +21,7 @@ import type {
   SeoContent,
 } from "@/types/pages";
 
-import { getPageView, image, link, num, str, type Json } from "./pageContent";
+import { getPageView, image, link, num, str, strs, type Json } from "./pageContent";
 import { toCrumbs, toFaq, toNudge, toPromo, toSeo, isPromoVisible } from "./sharedContent";
 
 /**
@@ -45,7 +45,17 @@ const SEO: SeoContent = {
 const LIFE_PHOTO = (name: string) => `/figma/about/life/${name}.png`;
 
 /** The built-in content, in the shape the components render. */
-export const DEFAULT_ABOUT: AboutContent = {
+export /** "Appreciation from CDSL (2021)" -> "appreciation-from-cdsl-2021". */
+function slugOf(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+const DEFAULT_ABOUT: AboutContent = {
   breadcrumbs: CRUMBS,
   seo: SEO,
   hero: {
@@ -78,11 +88,26 @@ export const DEFAULT_ABOUT: AboutContent = {
   },
   awards: {
     title: "Awards & Recognitions",
-    items: AWARDS.map((a) => ({ ...a, logo: `/figma/about/awards/${a.logo}.png` }) as AboutAward),
+    items: AWARDS.map((a) => {
+      const slug = slugOf(a.title);
+      return {
+        slug,
+        href: `/about/awards/${slug}`,
+        detailHeading: "",
+        detailImage: "",
+        body: [],
+        ...a,
+        logo: `/figma/about/awards/${a.logo}.png`,
+      } as AboutAward;
+    }),
   },
   csr: {
     title: "CSR Activities",
     items: CSR_ACTIVITIES.map((c) => ({
+      href: `/about/csr/${slugOf(c.key)}`,
+      detailHeading: "",
+      detailImage: "",
+      body: [],
       key: c.key,
       title: c.title,
       text: c.text,
@@ -192,8 +217,17 @@ export async function getAboutContent(): Promise<AboutContent> {
       const base = D.awards.items[i] ?? D.awards.items[0];
       const logo = image(r.logo, base.logo);
       const lines = r.title.split("\n").map((l) => l.trim()).filter(Boolean);
+      /* A page needs a usable address. An explicit link wins over the award's
+         own page, so a card can point elsewhere (a press page, a PDF). */
+      const typed = typeof r.slug === "string" && /^[a-z0-9-]+$/.test(r.slug) ? r.slug : "";
+      const slug = typed || slugOf(lines.join(" "));
       return {
         ...base,
+        slug,
+        href: link(r.link, `/about/awards/${slug}`),
+        detailHeading: str(r.detail_heading, ""),
+        detailImage: image(r.detail_image, ""),
+        body: strs(r.detail_body, []),
         logo,
         crop: logo === base.logo ? base.crop : undefined,
         title: lines.join(" "),
@@ -203,6 +237,19 @@ export async function getAboutContent(): Promise<AboutContent> {
     },
     D.awards.items,
   );
+
+  /* Two awards with the same title would share an address; the later one gets
+     a number, unless the editor typed its own. */
+  const seen = new Map<string, number>();
+  for (const award of awardItems) {
+    const n = (seen.get(award.slug) ?? 0) + 1;
+    seen.set(award.slug, n);
+    if (n > 1) {
+      const slug = `${award.slug}-${n}`;
+      if (award.href === `/about/awards/${award.slug}`) award.href = `/about/awards/${slug}`;
+      award.slug = slug;
+    }
+  }
 
   const csrItems = list<AboutActivity>(
     csr?.items("activities") ?? [],
@@ -214,8 +261,13 @@ export async function getAboutContent(): Promise<AboutContent> {
          photo is the second backdrop itself, so it is not stacked twice. */
       const backdrop = D.csr.items[0].layers;
       const layers = photo && !photo.endsWith("/layer-1.png") ? [...backdrop, photo] : [...backdrop];
+      const key = typeof r.key === "string" && /^[a-z0-9-]+$/.test(r.key) ? r.key : (base?.key ?? slugOf(r.title));
       return {
-        key: str(r.key, base?.key ?? `activity-${i + 1}`),
+        href: link(r.link, `/about/csr/${key}`),
+        detailHeading: str(r.detail_heading, ""),
+        detailImage: image(r.detail_image, ""),
+        body: strs(r.detail_body, []),
+        key,
         title: r.title,
         text: str(r.text, ""),
         layers: photo ? layers : (base?.layers ?? layers),
@@ -223,6 +275,17 @@ export async function getAboutContent(): Promise<AboutContent> {
     },
     D.csr.items,
   );
+
+  /* Two activities with the same key would share an address. */
+  const seenCsr = new Map<string, number>();
+  for (const item of csrItems) {
+    const n = (seenCsr.get(item.key) ?? 0) + 1;
+    seenCsr.set(item.key, n);
+    if (n > 1) {
+      if (item.href === `/about/csr/${item.key}`) item.href = `/about/csr/${item.key}-${n}`;
+      item.key = `${item.key}-${n}`;
+    }
+  }
 
   const slideRows = life?.items("slides") ?? [];
   const slides = list<AboutSlide>(
@@ -293,3 +356,16 @@ export async function getAboutContent(): Promise<AboutContent> {
 }
 
 const isImage = (v: unknown) => typeof v === "object" && v !== null;
+
+/** One award by its page address, for /about/awards/[slug]. */
+export async function getAwardBySlug(slug: string) {
+  const content = await getAboutContent();
+  const award = content.awards.items.find((a) => a.slug === slug);
+  return award ? { award, content } : null;
+}
+
+/** One CSR activity by its page address, for /about/csr/[slug]. */
+export async function getActivityBySlug(slug: string) {
+  const content = await getAboutContent();
+  return content.csr.items.find((a) => a.key === slug) ?? null;
+}

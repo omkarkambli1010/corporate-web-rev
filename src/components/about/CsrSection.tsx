@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import Pager from "@/components/ui/Pager";
 import SectionHead from "@/components/ui/SectionHead";
 import RiveAnimation from "@/components/ui/rive/RiveAnimation";
@@ -126,6 +127,7 @@ export default function CsrSection({ csr }: { csr: AboutContent["csr"] }) {
                       {isActive && item.text ? (
                         <span className={styles.text}>{item.text}</span>
                       ) : null}
+                      {isActive && item.href ? <ItemLink href={item.href} label={item.title} /> : null}
                     </Tag>
                   );
                 })}
@@ -140,6 +142,9 @@ export default function CsrSection({ csr }: { csr: AboutContent["csr"] }) {
             >
               {CSR_ACTIVITIES[active].text}
             </p>
+          ) : null}
+          {riveActive && CSR_ACTIVITIES[active]?.href ? (
+            <ItemLink href={CSR_ACTIVITIES[active].href} label={CSR_ACTIVITIES[active].title} visible />
           ) : null}
         </div>
 
@@ -167,5 +172,20 @@ export default function CsrSection({ csr }: { csr: AboutContent["csr"] }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The active card's way to its own page; external addresses open in a new tab. */
+function ItemLink({ href, label, visible }: { href: string; label: string; visible?: boolean }) {
+  const className = visible ? styles.readMore : styles.cardLink;
+  const text = visible ? "Read more" : undefined;
+  return /^https?:\/\//.test(href) ? (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}`}>
+      {text}
+    </a>
+  ) : (
+    <Link className={className} href={href} aria-label={`${label}`}>
+      {text}
+    </Link>
   );
 }

@@ -123,7 +123,7 @@ export async function fetchCms(path: string, label: string): Promise<Json | null
  * "render the built-in content".
  */
 export async function getPageView(slug: string): Promise<PageView | null> {
-  const data = await fetchCms(`/api/public/pages/${slug}`, slug);
+  const data = await fetchCms(`/api/v1/public/get-page/${slug}`, slug);
   if (!data) return null;
 
   const sections = Array.isArray(data.sections) ? data.sections.filter(isRecord) : null;

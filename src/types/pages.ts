@@ -89,6 +89,15 @@ export interface AboutValue {
 }
 
 export interface AboutAward {
+  /** Address of the award's own page, /about/awards/<slug>; empty if it has none. */
+  slug: string;
+  /** Where the card goes: the CMS link, else its own page, else nowhere. */
+  href: string;
+  /** Heading and image of the award's own page; empty falls back to the title and no image. */
+  detailHeading: string;
+  detailImage: string;
+  /** The award page's text, one paragraph per string, in the CMS's light markup. */
+  body: string[];
   logo: string;
   logoSize: readonly [number, number];
   /** Crop of the logo artwork inside its box, when the design sets one. */
@@ -110,6 +119,12 @@ export interface AboutAward {
 }
 
 export interface AboutActivity {
+  /** Where the card goes: the CMS link, else its own page /about/csr/<key>. */
+  href: string;
+  detailHeading: string;
+  detailImage: string;
+  /** The activity page's text, one paragraph per string, in the CMS's light markup. */
+  body: string[];
   key: string;
   title: string;
   text: string;

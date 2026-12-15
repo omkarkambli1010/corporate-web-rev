@@ -147,6 +147,16 @@
   margin: 0 0 24px;
 }
 
+.bio ul.para {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.bio a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .tabletOnly {
   display: none;
 }

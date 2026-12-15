@@ -37,6 +37,18 @@
   background: radial-gradient(circle at 100% 100%, var(--sb-neutral-00) 0%, var(--sb-primary-300) 100%);
 }
 
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--sb-primary-600, currentColor);
+  outline-offset: -4px;
+}
+
 .copy {
   position: absolute;
   top: 50%;

@@ -14,7 +14,15 @@ function pageFor(pathname: string): string | null {
  * Local only: asks for the current CMS content on load and on returning to the
  * tab, and re-renders the page when it has changed, so a dashboard edit appears
  * without a reload.
+ *
+ * The browser calls the content API directly, with no Next.js proxy:
+ * `<NEXT_PUBLIC_CMS_PUBLIC_URL>/api/v1/public/get-page/<page>` (or `get-site`).
+ * That needs the API's bearer token in the browser, so both values are set only
+ * in .env.local for development and never in a UAT or production build — this
+ * component does not run there.
  */
+const CMS_URL = (process.env.NEXT_PUBLIC_CMS_PUBLIC_URL ?? "").replace(/\/+$/, "");
+const CMS_TOKEN = process.env.NEXT_PUBLIC_CMS_PUBLIC_TOKEN ?? "";
 export default function CmsLiveRefresh() {
   const pathname = usePathname();
   const router = useRouter();
@@ -22,7 +30,8 @@ export default function CmsLiveRefresh() {
   useEffect(() => {
     const page = pageFor(pathname);
     /* A page payload includes the header and footer data, so one call covers both. */
-    const url = `/api/v1/${page ?? "site"}`;
+    if (!CMS_URL || !CMS_TOKEN) return;
+    const url = `${CMS_URL}/api/v1/public/${page ? `get-page/${page}` : "get-site"}`;
     let last: string | null = null;
     let busy = false;
     let stopped = false;
@@ -32,7 +41,10 @@ export default function CmsLiveRefresh() {
       if (busy || document.hidden) return;
       busy = true;
       try {
-        const response = await fetch(url, { cache: "no-store" });
+        const response = await fetch(url, {
+          headers: { authorization: `Bearer ${CMS_TOKEN}` },
+          cache: "no-store",
+        });
         if (!response.ok) return;
         const body = await response.text();
         if (stopped) return;

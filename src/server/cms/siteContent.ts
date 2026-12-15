@@ -144,7 +144,7 @@ function toLegal(legal: Json): FooterContent["legal"] {
 }
 
 export async function getSiteContent(): Promise<{ header: HeaderContent; footer: FooterContent }> {
-  const data = await fetchCms("/api/public/site", "site");
+  const data = await fetchCms("/api/v1/public/get-site", "site");
   if (!data) return { header: DEFAULT_HEADER, footer: DEFAULT_FOOTER };
 
   const settings = isRecord(data.settings) ? data.settings : {};

@@ -27,6 +27,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  /* No "X-Powered-By: Next.js" banner. */
+  poweredByHeader: false,
   /* `.next/standalone` is the deployment package (scripts/assemble-standalone.mjs).
      The root is pinned so server.js always lands at the top of it. */
   output: "standalone",
@@ -48,6 +50,15 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        /* Uploaded files are served from this origin (rewritten from the CMS). An
+           SVG opened directly could run script, so it is sandboxed. */
+        source: "/uploads/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
       },
     ];
   },
